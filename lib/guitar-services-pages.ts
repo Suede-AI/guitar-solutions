@@ -12,7 +12,7 @@
 // other note, but stay out of the top nav so it does not grow with each note.
 
 import { NOTES, notePath } from './notes-index';
-import { WORKSHOP_GUIDES } from './workshop-guides';
+import { WORKSHOP_GUIDES, type WorkshopGuide } from './workshop-guides';
 
 export const GUITAR_SERVICES_ORIGIN = 'https://guitar.services';
 
@@ -44,12 +44,16 @@ export const HOME_PAGE: GuitarServicesPage = {
 export const WORKSHOP_PAGE: GuitarServicesPage = {
   path: '/workshop',
   navLabel: 'Workshop',
-  title: 'Guitar Troubleshooting Workshop | Guitar Services',
+  title: 'Guitar Troubleshooting and Rehearsal Workshop',
   description:
-    'Troubleshoot pedalboards, fret buzz and sharp notes with six step-by-step guitar checks. Keep a worksheet of what you tried and what changed.',
+    'Trace a guitar fault, soundcheck with a singer, or compare rehearsal takes. Follow the steps and save a worksheet for your technician or band.',
   lastmod: '2026-12-02',
   priority: 0.9,
 };
+
+export function workshopSectionId(section: WorkshopGuide['section']): string {
+  return section.toLowerCase().replaceAll(' ', '-');
+}
 
 export function workshopGuidePath(slug: string): string {
   return `${WORKSHOP_PAGE.path}/${slug}`;
@@ -110,7 +114,7 @@ export const TOOLS_PAGE: GuitarServicesPage = {
   title: 'AI Guitar Practice Tools: Coach, Tuners, Trainers, Lessons',
   description:
     'Guitar practice tools from Suede AI: the Strumly AI coach and its browser toolkit, Suede Guitar Tuner & Studio, GuitarHub lessons and Suede Sing for voice.',
-  lastmod: '2026-10-11',
+  lastmod: '2026-12-02',
   priority: 0.8,
 };
 

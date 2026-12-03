@@ -32,6 +32,10 @@ export const metadata: Metadata = {
 };
 
 export default function GuitarServicesPage() {
+  const guideGroups = [
+    { id: 'symptoms-heading', title: 'What are you hearing?', guides: WORKSHOP_GUIDES.filter((guide) => guide.section !== 'Rehearsal') },
+    { id: 'rehearsal-heading', title: 'At band rehearsal', guides: WORKSHOP_GUIDES.filter((guide) => guide.section === 'Rehearsal') },
+  ];
   return (
     <div className="mx-auto max-w-[1220px] px-5 py-6 sm:px-10 lg:px-14">
       <script
@@ -57,22 +61,24 @@ export default function GuitarServicesPage() {
           className="h-full max-h-[34rem] min-h-0 w-full object-cover md:min-h-[25rem]" />
       </header>
 
-      <section aria-labelledby="symptoms-heading" className="mt-12 sm:mt-16">
-        <h2 id="symptoms-heading" className="mb-5 text-3xl font-bold tracking-tight">What are you hearing?</h2>
-        <ul className="grid gap-x-8 border-t border-current/20 sm:grid-cols-2">
-          {WORKSHOP_GUIDES.map((guide) => (
-            <li key={guide.slug} className="border-b border-current/20">
-              <a className="group flex items-center justify-between gap-3 py-4" href={workshopGuidePath(guide.slug)}>
-                <span>
-                  <span className="mb-1 block font-mono text-xs uppercase tracking-wider text-paper-mute">{guide.section}</span>
-                  <span className="font-semibold group-hover:underline">{guide.question}</span>
-                </span>
-                <span aria-hidden="true">→</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {guideGroups.map((group) => (
+        <section key={group.id} aria-labelledby={group.id} className="mt-12 sm:mt-16">
+          <h2 id={group.id} className="mb-5 text-3xl font-bold tracking-tight">{group.title}</h2>
+          <ul className="grid gap-x-8 border-t border-current/20 sm:grid-cols-2">
+            {group.guides.map((guide) => (
+              <li key={guide.slug} className="border-b border-current/20">
+                <a className="group flex items-center justify-between gap-3 py-4" href={workshopGuidePath(guide.slug)}>
+                  <span>
+                    <span className="mb-1 block font-mono text-xs uppercase tracking-wider text-paper-mute">{guide.section}</span>
+                    <span className="font-semibold group-hover:underline">{guide.question}</span>
+                  </span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
 
       <section aria-labelledby="reference-heading" className="mt-12 sm:mt-16">
         <h2 id="reference-heading" className="mb-3 text-3xl font-bold tracking-tight">The guitar reference shelf</h2>

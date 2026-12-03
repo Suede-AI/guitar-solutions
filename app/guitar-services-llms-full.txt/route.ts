@@ -67,8 +67,9 @@ function workshopSection(): string {
       `${index + 1}. ${step.title}. ${step.instruction} ${step.observation}`,
     ).join('\n');
     const sources = guide.sources.map((source) => `- [${source.label}](${source.href})`).join('\n');
+    const practice = (guide.nextSteps ?? []).map((link) => `- [${link.label}](${link.href}): ${link.reason}`);
     return section(guide.title, `https://guitar.services${workshopGuidePath(guide.slug)}`, guide.description,
-      `Equipment: ${guide.kit}\n\n${steps}\n\n${guide.handoff}\n\n${sources}`);
+      `Equipment: ${guide.kit}\n\n${steps}\n\n${guide.handoff}\n\n${sources}\n\n${practice.join('\n')}`);
   });
   return section(WORKSHOP_PAGE.title, canonicalUrl(WORKSHOP_PAGE), WORKSHOP_PAGE.description, guides.join('\n\n'));
 }
@@ -213,7 +214,7 @@ function notesSection(): string {
 export async function GET() {
   const body = `# guitar.services: full text
 
-> Guitar Services is a troubleshooting workshop and guitar reference library from Suede AI. Readers can trace pedalboard problems, check a guitar setup and explore Jason Colapietro’s book The Signal Chain, chord and scale libraries, and practice tools.
+> Guitar Services is a troubleshooting workshop and guitar reference library from Suede AI. Readers can trace pedalboard problems, check a guitar setup, rehearse with a singer and explore Jason Colapietro’s book The Signal Chain, chord and scale libraries, and practice tools.
 
 This file carries the full text of the pages this host serves. The shorter index is https://guitar.services/llms.txt, and the source and citation guide is https://guitar.services/ai-instructions.
 

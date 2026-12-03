@@ -7,6 +7,7 @@ import {
   GUIDES_PAGE,
   TOOLS_PAGE,
   canonicalUrl,
+  workshopGuidePath,
   referencePageSchema,
 } from '@/lib/guitar-services-pages';
 import { keywordsFor } from '@/lib/keywords';
@@ -117,6 +118,13 @@ export default function PracticeToolsPage() {
           What to practice with them
         </h2>
         <div className="space-y-4 text-base leading-relaxed opacity-80">
+          <p>
+            For a rehearsal with a singer, use the{' '}
+            <a href="https://guitarchords.info/sing-and-play" className="underline">vocal range calculator</a>
+            {' '}to check where the melody sits. Once you agree on the key, use the{' '}
+            <a href={workshopGuidePath('rehearse-count-ins-and-stops')} className="underline">count-in and stops guide</a>
+            {' '}to settle who gives the entrance and the cutoff.
+          </p>
           <p>
             Shapes and scales are indexed in the{' '}
             <a href={CHORDS_PAGE.path} className="underline">

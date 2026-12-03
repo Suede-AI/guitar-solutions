@@ -54,8 +54,8 @@ export default function AboutPage() {
         </h1>
         <p className="text-lg leading-relaxed opacity-80">
           Guitar Services is a free workshop and reference library for guitarists. Use the{' '}
-          <a href={WORKSHOP_PAGE.path} className="underline">troubleshooting guides</a> to trace
-          a signal problem or check an instrument. The library brings together Jason Colapietro&rsquo;s
+          <a href={WORKSHOP_PAGE.path} className="underline">workshop guides</a> to trace
+          a signal problem, check an instrument or soundcheck with a singer. The library brings together Jason Colapietro&rsquo;s
           guitar writing, chord references and practice tools.
         </p>
       </header>

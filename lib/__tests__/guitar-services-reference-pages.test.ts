@@ -9,6 +9,7 @@ import { NextRequest } from 'next/server';
 
 import { GET as llmsResponse } from '../../app/guitar-services-llms.txt/route';
 import { GET as sitemapResponse } from '../../app/guitar-services-sitemap.xml/route';
+import WorkshopGuidePage from '../../app/workshop/[slug]/page';
 import { GET as llmsFullResponse } from '../../app/guitar-services-llms-full.txt/route';
 import { middleware } from '../../middleware';
 import nextConfig from '../../next.config.mjs';
@@ -19,6 +20,8 @@ import {
   GUITAR_SERVICES_PAGES,
   NOTE_PAGES,
   WORKSHOP_GUIDE_PAGES,
+  WORKSHOP_PAGE,
+  workshopGuidePath,
   REFERENCE_PAGES,
   STATIC_PAGES,
   canonicalUrl,
@@ -321,6 +324,31 @@ describe('chord and scale library', () => {
     for (const chord of LIBRARY_CHORDS) {
       expect(FAMILY_FORMULAS[chord.family]).toContain(chord.formula);
       expect(chord.shape).toMatch(/^[x0-9]{6}$/);
+    }
+  });
+});
+
+describe('rehearsal guides', () => {
+  const guides = WORKSHOP_GUIDES.filter((guide) => guide.section === 'Rehearsal');
+
+  it('links each rehearsal guide from the workshop and into the sitemap', async () => {
+    const html = await renderPage(WORKSHOP_PAGE);
+    const sitemap = await sitemapResponse().then((response) => response.text());
+    expect(guides).toHaveLength(4);
+    for (const guide of guides) {
+      const path = workshopGuidePath(guide.slug);
+      expect(hrefs(html)).toContain(path);
+      expect(sitemap).toContain(`<loc>${GUITAR_SERVICES_ORIGIN}${path}</loc>`);
+    }
+  });
+
+  it.each(guides.map((guide) => [guide.slug, guide] as const))('%s renders its worksheet and practice links inside the guide', async (slug, guide) => {
+    const page = await WorkshopGuidePage({ params: Promise.resolve({ slug }) });
+    const article = renderToStaticMarkup(page).split('<article>')[1]?.split('</article>')[0] ?? '';
+    expect(article).toContain('Band rehearsal worksheet');
+    expect(guide.nextSteps?.length).toBeGreaterThan(0);
+    for (const link of guide.nextSteps ?? []) {
+      expect(hrefs(article)).toContain(link.href);
     }
   });
 });

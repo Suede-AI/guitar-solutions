@@ -1,14 +1,17 @@
+import { REHEARSAL_GUIDES } from './rehearsal-guides';
+
 export interface WorkshopGuide {
   slug: string;
   title: string;
   description: string;
-  section: 'Pedalboards' | 'Guitar setup';
+  section: 'Pedalboards' | 'Guitar setup' | 'Rehearsal';
   question: string;
   kit: string;
   steps: { title: string; instruction: string; observation: string }[];
   handoff: string;
   sources: { label: string; href: string }[];
   related: string[];
+  nextSteps?: { label: string; href: string; reason: string }[];
 }
 
 export const WORKSHOP_GUIDES: WorkshopGuide[] = [
@@ -76,7 +79,7 @@ export const WORKSHOP_GUIDES: WorkshopGuide[] = [
       { label: 'BOSS DS-1 controls and operating specifications', href: 'https://www.boss.info/us/products/ds-1/' },
       { label: 'BOSS compact pedal battery and audio test', href: 'https://support.roland.com/hc/en-us/articles/19336679160731-BOSS-Compact-Stompbox-Pedals-Changing-the-battery-and-testing' },
     ],
-    related: ['silent-pedalboard', 'noisy-pedalboard'],
+    related: ['match-rhythm-and-lead-levels', 'silent-pedalboard', 'noisy-pedalboard'],
   },
   {
     slug: 'noisy-pedalboard',
@@ -207,4 +210,5 @@ export const WORKSHOP_GUIDES: WorkshopGuide[] = [
     ],
     related: ['fretted-notes-sharp', 'noisy-pedalboard'],
   },
+  ...REHEARSAL_GUIDES,
 ];
