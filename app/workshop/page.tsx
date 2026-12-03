@@ -105,7 +105,9 @@ export default function WorkshopPage() {
           <p>For a cracked joint, a lifting bridge or a failed output jack, ask a guitar repair
             service to inspect the instrument and quote the work. Ask which adjustments the shop
             includes in a setup and whether it will check with you before replacing parts.
-            Arrange the appointment directly with your chosen shop.</p>
+            In the U.S., <a className="underline" href="https://www.guitarcenter.com/Services/Repairs.gc">Guitar Center Repairs</a>{' '}
+            lists setup options and can help you find a participating store. Confirm the work and
+            price directly with the shop you choose.</p>
         </div>
       </section>
 
