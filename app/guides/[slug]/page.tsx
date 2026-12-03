@@ -83,6 +83,12 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
       name,
     })),
     publisher: {
+      "@id": "https://suedeai.ai/#organization",
+      "alternateName": ["Suede Labs AI","Suede Labs","Suede"],
+      "parentOrganization": {"@type":"Organization","@id":"https://jcinvestmentgroup.ventures/#organization","name":"JC Investment Group LLC","url":"https://jcinvestmentgroup.ventures/"},
+      "address": {"@type":"PostalAddress","streetAddress":"138 Victorian Lane","addressLocality":"Jupiter","addressRegion":"FL","postalCode":"33458","addressCountry":"US"},
+      "hasMerchantReturnPolicy": {"@type":"MerchantReturnPolicy","@id":"https://suedeai.ai/terms#money-back-policy","name":"90-day money-back policy","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":90,"returnFees":"https://schema.org/FreeReturn","refundType":"https://schema.org/FullRefund","merchantReturnLink":"https://suedeai.ai/terms#money-back-policy"},
+
       '@type': 'Organization',
       name: 'Suede AI',
       url: 'https://suedeai.ai',
@@ -197,7 +203,7 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
               <a href="https://www.amazon.com/dp/B0GMB2VLXQ" target="_blank" rel="noopener" className="hover:text-cyan transition-colors">Proof as Infrastructure</a>
               <a href="https://strumly.suedeai.ai/book/catalog" target="_blank" rel="noopener" className="hover:text-cyan transition-colors">The Guitar Without a Number</a>
               <a href="https://www.amazon.com/dp/B0GD5FX6N6" target="_blank" rel="noopener" className="hover:text-cyan transition-colors">The Human Authenticity Layer</a>
-              <a href="https://seo.suedeai.ai/book" target="_blank" rel="noopener" className="hover:text-cyan transition-colors">The Screenshot</a>
+              <a href="https://suedeai.ai/seo/book" target="_blank" rel="noopener" className="hover:text-cyan transition-colors">The Screenshot</a>
             </div>
           </div>
         </div>

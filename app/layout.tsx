@@ -1,3 +1,4 @@
+import Script from "next/script";
 import type { Metadata } from 'next';
 import { keywordsFor } from '@/lib/keywords';
 import { GeistSans } from 'geist/font/sans';
@@ -11,19 +12,19 @@ import { resolveSiteIdentity } from '@/lib/site-identity';
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'guides.guitar.solutions — Technical Reference for Guitar Signal Chains',
+    default: 'Guitar Signal Chain Reference | guides.guitar.solutions',
     template: '%s | guides.guitar.solutions',
   },
   description:
-    'Engineering-grade reference for guitar signal chains — pickup output through speaker excursion. Signal topology, impedance, gain staging, and gear pairing by Suede Labs.',
+    'Engineering-grade reference for guitar signal chains, from pickup output to speaker excursion: topology, impedance, gain staging and gear pairing by Suede AI.',
   keywords: keywordsFor('default'),
   authors: [{ name: 'Jason Colapietro', url: 'https://suedeai.ai/founder' }],
   creator: 'Jason Colapietro',
   publisher: 'Suede AI',
   openGraph: {
-    title: 'guides.guitar.solutions — Technical Reference for Guitar Signal Chains',
+    title: 'Guitar Signal Chain Reference | guides.guitar.solutions',
     description:
-      'Engineering-grade reference for guitar signal chains — pickup output through speaker excursion. Signal topology, impedance, gain staging, and gear pairing by Suede Labs.',
+      'Engineering-grade reference for guitar signal chains, from pickup output to speaker excursion: topology, impedance, gain staging and gear pairing by Suede AI.',
     url: 'https://guides.guitar.solutions',
     siteName: 'guides.guitar.solutions',
     type: 'website',
@@ -34,9 +35,9 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     site: '@AISUEDE',
     creator: '@johnnysuede',
-    title: 'guides.guitar.solutions — Technical Reference for Guitar Signal Chains',
+    title: 'Guitar Signal Chain Reference | guides.guitar.solutions',
     description:
-      'Engineering-grade reference for guitar signal chains — pickup output through speaker excursion. Signal topology, impedance, gain staging, and gear pairing by Suede Labs.',
+      'Engineering-grade reference for guitar signal chains, from pickup output to speaker excursion: topology, impedance, gain staging and gear pairing by Suede AI.',
     images: SITE_TWITTER_IMAGES,
   },
   robots: {
@@ -151,6 +152,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <main>{children}</main>
         )}
       <nav aria-label="Site reference" style={{ padding: "1rem", textAlign: "center", fontSize: "0.875rem" }}><a href="/ai-instructions">AI Instructions</a></nav>
+        {/* Light · Dark · AI agent view switch shared by every Suede site (suedeai.ai/agent-view.js). */}
+        <Script src="https://suedeai.ai/agent-view.js" strategy="lazyOnload" />
       </body>
     </html>
   );

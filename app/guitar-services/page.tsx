@@ -2,8 +2,9 @@ import type { Metadata } from 'next';
 import { keywordsFor } from '@/lib/keywords';
 import { GUITAR_SERVICES_OG_IMAGE, GUITAR_SERVICES_TWITTER_IMAGES } from '@/lib/seo';
 import { SURFACES, guitarServicesSchema } from '@/lib/guitar-services-content';
-import { HOME_PAGE, REFERENCE_PAGES } from '@/lib/guitar-services-pages';
+import { BOOK_PAGE, HOME_PAGE, REFERENCE_PAGES } from '@/lib/guitar-services-pages';
 import { GuitarServicesNav } from '@/components/GuitarServicesNav';
+import { SuedeNetworkFooter } from '@/components/SuedeNetworkFooter';
 
 export const metadata: Metadata = {
   title: { absolute: HOME_PAGE.title },
@@ -41,13 +42,15 @@ export default function GuitarServicesPage() {
           guitar.services · a Suede AI surface
         </p>
         <h1 className="mb-5 text-4xl font-bold leading-tight md:text-5xl">
-          Everything the guitar taught one builder, in one place.
+          Guitar books, guides and practice tools by Jason Colapietro
         </h1>
         <p className="text-lg leading-relaxed opacity-80">
-          Jason Colapietro, founder of Suede AI, is a self-taught guitarist who wrote the
-          books, built the references, and shipped the tools. The Signal Chain, its publication history, an
-          engineering-grade signal chain reference, chord libraries, an AI practice coach, and a
-          network for musicians. All of it live, all of it by one person.
+          Jason Colapietro wrote <cite>The Signal Chain</cite>, a book about how guitarists
+          get their sound. Start with{' '}
+          <a href={`${BOOK_PAGE.path}#samples-heading`} className="underline">
+            four free song workshops
+          </a>{' '}
+          or explore his signal chain guides, chord library, and practice tools below.
         </p>
       </header>
 
@@ -123,6 +126,7 @@ export default function GuitarServicesPage() {
             Contact
           </a>
         </p>
+        <SuedeNetworkFooter />
       </footer>
     </div>
   );
