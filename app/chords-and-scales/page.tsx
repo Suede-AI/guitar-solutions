@@ -63,7 +63,7 @@ export default function ChordsAndScalesPage() {
           {LIBRARY_SCALES.length} scales
         </h1>
         <p className="text-lg leading-relaxed opacity-80">
-          This is the index to the free chord and scale reference at{' '}
+          These selected shapes and scales come from the free guitar reference at{' '}
           <a href={HOME_SECTION.url} className="underline">
             guitarchords.info
           </a>
@@ -190,7 +190,7 @@ export default function ChordsAndScalesPage() {
 
       <section aria-labelledby="tools-heading" className="mb-14">
         <h2 id="tools-heading" className="mb-4 text-2xl font-semibold">
-          Tune up and keep time
+          Transpose, tune up and keep time
         </h2>
         <ul className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {UTILITY_SECTIONS.map((section) => (

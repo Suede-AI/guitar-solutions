@@ -12,6 +12,7 @@
 // other note, but stay out of the top nav so it does not grow with each note.
 
 import { NOTES, notePath } from './notes-index';
+import { WORKSHOP_GUIDES } from './workshop-guides';
 
 export const GUITAR_SERVICES_ORIGIN = 'https://guitar.services';
 
@@ -33,19 +34,42 @@ export interface GuitarServicesPage {
 export const HOME_PAGE: GuitarServicesPage = {
   path: '/',
   navLabel: 'Home',
-  title: 'Guitar Books, Guides and Practice Tools | Guitar Services',
+  title: 'Guitar Setup & Pedalboard Troubleshooting | Guitar Services',
   description:
-    'The guitar work of Jason Colapietro: The Signal Chain, signal chain guides, chord and scale libraries, and AI practice tools from Suede AI.',
+    'Troubleshoot your guitar or pedalboard, compare chord shapes, and try free song workshops from The Signal Chain by Jason Colapietro.',
   lastmod: '2026-12-02',
   priority: 1.0,
 };
 
+export const WORKSHOP_PAGE: GuitarServicesPage = {
+  path: '/workshop',
+  navLabel: 'Workshop',
+  title: 'Guitar Troubleshooting Workshop | Guitar Services',
+  description:
+    'Troubleshoot pedalboards, fret buzz and sharp notes with six step-by-step guitar checks. Keep a worksheet of what you tried and what changed.',
+  lastmod: '2026-12-02',
+  priority: 0.9,
+};
+
+export function workshopGuidePath(slug: string): string {
+  return `${WORKSHOP_PAGE.path}/${slug}`;
+}
+
+export const WORKSHOP_GUIDE_PAGES: readonly GuitarServicesPage[] = WORKSHOP_GUIDES.map((guide) => ({
+  path: workshopGuidePath(guide.slug),
+  navLabel: guide.title,
+  title: guide.title,
+  description: guide.description,
+  lastmod: WORKSHOP_PAGE.lastmod,
+  priority: 0.8,
+}));
+
 export const ABOUT_PAGE: GuitarServicesPage = {
   path: '/about',
   navLabel: 'About',
-  title: "About guitar.services: Jason Colapietro's Guitar Directory",
+  title: "About Guitar Services | Workshop and Guitar Library",
   description:
-    "What guitar.services is, how Jason Colapietro's guitar directory is put together, and where the engineering-grade signal chain guides live now.",
+    "How the Guitar Services workshop and reference library work, where to find original guides, and which tools you can use for free.",
   lastmod: '2026-12-02',
   priority: 0.6,
 };
@@ -75,8 +99,8 @@ export const CHORDS_PAGE: GuitarServicesPage = {
   navLabel: 'Chords and scales',
   title: 'Guitar Chord and Scale Library: 39 Chords and 12 Scales',
   description:
-    'Every chord and scale on guitarchords.info in one index: 39 chord shapes with chord tones and formulas, and 12 scales and modes with their step patterns.',
-  lastmod: '2026-10-11',
+    'A field reference to guitarchords.info: 39 chord shapes with chord tones and formulas, and 12 scales and modes with their step patterns.',
+  lastmod: '2026-12-02',
   priority: 0.8,
 };
 
@@ -121,14 +145,17 @@ export const REFERENCE_PAGES: readonly GuitarServicesPage[] = [
 /** Every indexable page, in nav and sitemap order. */
 export const GUITAR_SERVICES_PAGES: readonly GuitarServicesPage[] = [
   HOME_PAGE,
+  WORKSHOP_PAGE,
   ...REFERENCE_PAGES,
   NOTES_PAGE,
   ABOUT_PAGE,
 ];
 
+export const ROUTED_PAGES = [...GUITAR_SERVICES_PAGES, ...WORKSHOP_GUIDE_PAGES, ...NOTE_PAGES];
+
 /** Paths that are real local routes (everything except '/', which middleware rewrites). */
 export const PASS_THROUGH_PATHS: ReadonlySet<string> = new Set(
-  [...GUITAR_SERVICES_PAGES, ...NOTE_PAGES].filter((p) => p.path !== '/').map((p) => p.path),
+  ROUTED_PAGES.filter((p) => p.path !== '/').map((p) => p.path),
 );
 
 /** Canonical URL in the form the site serves it: no trailing slash, bare origin for home. */
@@ -155,7 +182,7 @@ export const STATIC_PAGES: readonly { path: string; title: string; lastmod: stri
   {
     path: '/ai-instructions',
     title: 'AI Instructions | Guitar Services',
-    lastmod: '2026-10-12',
+    lastmod: '2026-12-02',
     priority: 0.3,
   },
 ];

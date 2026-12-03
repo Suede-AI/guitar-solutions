@@ -41,6 +41,8 @@ const PAGE_KEYWORDS = {
     'GuitarHub',
     'FretPulse',
   ],
+  workshop: ['guitar troubleshooting', 'pedalboard troubleshooting', 'guitar setup checks'],
+  'workshop-guide': ['guitar setup', 'guitar troubleshooting guide'],
   // guitar.services/about: what the directory is and where the guides moved.
   about: [
     'about guitar services',

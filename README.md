@@ -37,6 +37,7 @@ through to their own routes:
 
 | Path | What it is | Data |
 | --- | --- | --- |
+| `/workshop` and `/workshop/<slug>` | Six troubleshooting guides with browser-based technician worksheets | `lib/workshop-guides.ts` |
 | `/the-signal-chain` | A summary of the book's contents, part by part, from its Strumly listing, and the free samples | `lib/signal-chain-book.ts` |
 | `/signal-chain-guides` | A summary of each of the eight guides, linking its Strumly URL | `lib/signal-chain-guides.ts` |
 | `/chords-and-scales` | Index of the 39 chords and 12 scales on guitarchords.info | `lib/chord-scale-library.ts` |

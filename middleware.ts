@@ -61,7 +61,7 @@ export function middleware(request: NextRequest) {
       // The IndexNow key file in public/, served as-is on this host.
       return NextResponse.next();
     }
-    if (request.nextUrl.pathname === '/guitar-services-social-card.webp') {
+    if (request.nextUrl.pathname === '/guitar-workbench.webp' || request.nextUrl.pathname === '/guitar-services-social-card.webp') {
       return NextResponse.next();
     }
     if (PASS_THROUGH_PATHS.has(request.nextUrl.pathname)) {

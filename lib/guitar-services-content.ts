@@ -80,7 +80,7 @@ export const guitarServicesSchema = {
       name: 'Guitar Services',
       alternateName: 'guitar.services',
       description:
-        'The directory of Jason Colapietro’s guitar work: The Signal Chain, its publication history, signal chain guides, chord and scale libraries, and practice tools.',
+        'Guitar troubleshooting guides and a reference library covering The Signal Chain, guitar chords, scales and practice tools.',
       inLanguage: 'en',
       creator: { '@id': JASON_PERSON_ID },
       publisher: { '@id': SUEDE_ORG_ID },
