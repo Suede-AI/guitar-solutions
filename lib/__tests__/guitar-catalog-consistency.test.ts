@@ -50,9 +50,9 @@ describe('current guitar book and incorporated publication history', () => {
     expect(textOf(html)).toMatch(lineage);
   });
 
-  it('places the seven-book bibliography in the broader founder catalog', () => {
+  it('links the broader founder catalog alongside the guitar listing', () => {
     const html = renderToStaticMarkup(createElement(About));
-    expect(textOf(html)).toMatch(/seven current books/i);
+    expect(textOf(html)).toContain("The Screenshot");
     expect(html).toContain(`href="${currentBooks}"`);
   });
 
@@ -83,7 +83,7 @@ describe('current guitar book and incorporated publication history', () => {
     expect(body).toContain(listing);
     expect(body).toContain(catalog);
     expect(body).toContain(currentBooks);
-    expect(body).toMatch(/seven current books/i);
+    expect(body).toContain("The Screenshot");
   });
 
   it('keeps the contents summary explicit about the incorporated work', () => {

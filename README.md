@@ -59,7 +59,7 @@ source, not by hand.
 
 The catalog wording is shared in `lib/guitar-catalog.ts`: The Guitar Without
 a Number is publication history incorporated into The Signal Chain. The
-broader seven-book bibliography links to the founder's current books section;
+broader bibliography links to the founder's current books section;
 it is not a count of guitar books. The current book links directly to its
 Strumly listing, while the earlier title links to the Strumly catalog history.
 
