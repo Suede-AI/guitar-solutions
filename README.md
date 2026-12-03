@@ -37,6 +37,7 @@ through to their own routes:
 
 | Path | What it is | Data |
 | --- | --- | --- |
+| `/workshop` and `/workshop/<slug>` | Six troubleshooting guides with browser-based technician worksheets | `lib/workshop-guides.ts` |
 | `/the-signal-chain` | A summary of the book's contents, part by part, from its Strumly listing, and the free samples | `lib/signal-chain-book.ts` |
 | `/signal-chain-guides` | A summary of each of the eight guides, linking its Strumly URL | `lib/signal-chain-guides.ts` |
 | `/chords-and-scales` | Index of the 39 chords and 12 scales on guitarchords.info | `lib/chord-scale-library.ts` |
@@ -56,6 +57,17 @@ nav are all generated from it. Every other unmatched path returns a true
 `404` with `noindex, nofollow`. The data files hold values read from the
 live source pages, with the date they were read; refresh them from the
 source, not by hand.
+
+The catalog wording is shared in `lib/guitar-catalog.ts`: The Guitar Without
+a Number is publication history incorporated into The Signal Chain. The
+broader bibliography links to the founder's current books section;
+it is not a count of guitar books. The current book links directly to its
+Strumly listing, while the earlier title links to the Strumly catalog history.
+
+After editing `public/guitar-services-social-card.svg`, run
+`pnpm build:social-card` and commit the generated WebP. The catalog consistency
+test checks its dimensions and embedded SVG source digest to catch stale share
+card exports. The generator uses Sharp, already installed by Next.js.
 
 Config redirects run **before** middleware. The `/`, `/sitemap.xml`, and
 `/:path*` redirect entries carry a `missing` host condition so they skip

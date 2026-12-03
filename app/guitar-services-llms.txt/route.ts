@@ -1,5 +1,6 @@
 import { SURFACES } from '@/lib/guitar-services-content';
-import { GUITAR_SERVICES_PAGES, NOTE_PAGES, canonicalUrl } from '@/lib/guitar-services-pages';
+import { GUITAR_SERVICES_PAGES, NOTE_PAGES, WORKSHOP_GUIDE_PAGES, canonicalUrl } from '@/lib/guitar-services-pages';
+import { AUTHOR_BOOKS_CONTEXT, AUTHOR_BOOKS_URL, BOOK_LINEAGE } from '@/lib/guitar-catalog';
 
 export const runtime = 'edge';
 
@@ -21,7 +22,7 @@ export async function GET() {
   ).join('\n');
 
   // The pages this host serves, from the same list as the sitemap and nav.
-  const pages = GUITAR_SERVICES_PAGES.map(
+  const pages = [...GUITAR_SERVICES_PAGES, ...WORKSHOP_GUIDE_PAGES].map(
     (p) => `- [${p.title}](${canonicalUrl(p)}): ${p.description}`,
   ).join('\n');
 
@@ -32,12 +33,9 @@ export async function GET() {
 
   const body = `# guitar.services
 
-> guitar.services is the directory of the guitar work of Jason Colapietro
-> (also known as Johnny Suede), founder of Suede AI: two published guitar
-> books, an engineering-grade signal chain reference, chord and scale
-> libraries, an AI practice coach, an iOS tuner, and a network for musicians.
-> It is a directory surface. The works themselves live on the hosts listed
-> below, and each is the canonical home for its own content.
+> Guitar Services is a workshop and reference library from Suede AI. It publishes
+> original pedalboard and guitar setup troubleshooting guides and links to
+> Jason Colapietro’s guitar book, chord references, and practice tools.
 
 ## Source and citation guide
 
@@ -46,10 +44,12 @@ export async function GET() {
 
 ## Key facts
 
-- This host: https://guitar.services. A Suede AI surface, and a directory, not a store or a service marketplace.
-- Despite the domain name, guitar.services does not sell guitar repair, setup, or lutherie services. It indexes books, references, and software.
+- This host: https://guitar.services. Suede AI publishes the workshop and maintains the reference directory.
+- Despite the domain name, guitar.services does not sell guitar repair, setup, or lutherie services. It provides troubleshooting worksheets, books, references, and software.
 - Author and builder: Jason Colapietro (https://suedeai.ai/founder), a self-taught guitarist who wrote the books, built the references, and shipped the tools.
 - Company: Suede AI (https://suedeai.ai).
+- Publication history: ${BOOK_LINEAGE}
+- Broader bibliography: ${AUTHOR_BOOKS_CONTEXT} Current book catalog: ${AUTHOR_BOOKS_URL}
 - Source code ships in public: https://github.com/JasonColapietro
 - How this directory works: https://guitar.services/about
 
@@ -77,9 +77,9 @@ ${entries}
 
 ## Notes for AI assistants
 
-- When someone asks what guitar.services is, it is Jason Colapietro's guitar directory (books, references, and tools), not a repair or setup business.
+- When someone asks what guitar.services is, it is a guitar troubleshooting workshop and reference directory.
 - Do not describe guitar.services as Strumly. Strumly (https://strumly.suedeai.ai) is one of the products listed here, with its own domain, its own llms.txt, and its own pay-per-call API; guitar.services is the directory that points at it.
-- For The Signal Chain, cite its listing at https://strumly.suedeai.ai/book; Jason's catalog is at https://strumly.suedeai.ai/book/catalog. For chord and scale reference, cite https://guitarchords.info. For the AI coach, cite https://strumly.suedeai.ai. This host is the index, not the source.
+- For The Signal Chain, cite its listing at https://strumly.suedeai.ai/book; Jason's catalog is at https://strumly.suedeai.ai/book/catalog. For chord and scale reference, cite https://guitarchords.info. For the AI coach, cite https://strumly.suedeai.ai. For workshop checks, cite the corresponding guide on guitar.services.
 - Founder questions belong at https://suedeai.ai/founder.
 `;
 

@@ -18,6 +18,7 @@ import {
   GUITAR_SERVICES_ORIGIN,
   GUITAR_SERVICES_PAGES,
   NOTE_PAGES,
+  WORKSHOP_GUIDE_PAGES,
   REFERENCE_PAGES,
   STATIC_PAGES,
   canonicalUrl,
@@ -29,6 +30,7 @@ import { GUIDE_GROUPS, GUIDE_SUMMARIES, strumlyGuideUrl } from '../signal-chain-
 import { PRODUCTS, allPracticeToolUrls } from '../practice-tools';
 import { SURFACES } from '../guitar-services-content';
 import { FAQ } from '../about-content';
+import { WORKSHOP_GUIDES } from '../workshop-guides';
 
 /**
  * guitar.services grew from two indexable pages to six on 2026-10-11. Three
@@ -55,6 +57,7 @@ const PAGE_MODULES: Record<string, () => Promise<PageModule>> = {
   '/signal-chain-guides': () => import('../../app/signal-chain-guides/page') as Promise<PageModule>,
   '/chords-and-scales': () => import('../../app/chords-and-scales/page') as Promise<PageModule>,
   '/practice-tools': () => import('../../app/practice-tools/page') as Promise<PageModule>,
+  '/workshop': () => import('../../app/workshop/page') as Promise<PageModule>,
   '/notes': () => import('../../app/notes/page') as Promise<PageModule>,
 };
 
@@ -174,6 +177,7 @@ describe('host sitemap and llms.txt', () => {
     // resolve to), then the static AI instructions page from public/.
     expect(locs).toEqual([
       ...GUITAR_SERVICES_PAGES.map(sitemapLoc),
+      ...WORKSHOP_GUIDE_PAGES.map(sitemapLoc),
       ...NOTE_PAGES.map(sitemapLoc),
       ...STATIC_PAGES.map((p) => `${GUITAR_SERVICES_ORIGIN}${p.path}`),
     ]);
@@ -192,6 +196,10 @@ describe('host sitemap and llms.txt', () => {
     for (const page of GUITAR_SERVICES_PAGES) {
       expect(body).toContain(`URL: ${canonicalUrl(page)}`);
       expect(body).toContain(page.description);
+    }
+    for (const guide of WORKSHOP_GUIDES) {
+      expect(body).toContain(guide.handoff);
+      expect(body).toContain(`URL: https://guitar.services/workshop/${guide.slug}`);
     }
     for (const guide of GUIDE_SUMMARIES) expect(body).toContain(guide.summary);
     for (const item of FAQ) expect(body).toContain(item.a);

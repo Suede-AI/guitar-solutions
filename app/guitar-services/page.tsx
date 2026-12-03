@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { keywordsFor } from '@/lib/keywords';
 import { GUITAR_SERVICES_OG_IMAGE, GUITAR_SERVICES_TWITTER_IMAGES } from '@/lib/seo';
 import { SURFACES, guitarServicesSchema } from '@/lib/guitar-services-content';
-import { HOME_PAGE, REFERENCE_PAGES } from '@/lib/guitar-services-pages';
+import { BOOK_PAGE, HOME_PAGE, REFERENCE_PAGES, WORKSHOP_PAGE, workshopGuidePath } from '@/lib/guitar-services-pages';
+import { WORKSHOP_GUIDES } from '@/lib/workshop-guides';
 import { GuitarServicesNav } from '@/components/GuitarServicesNav';
 import { SuedeNetworkFooter } from '@/components/SuedeNetworkFooter';
 
@@ -15,8 +17,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: HOME_PAGE.title,
-    description:
-      'Two guitar books, a signal chain reference, chord libraries, and AI practice tools, all by one guitarist who builds.',
+    description: HOME_PAGE.description,
     url: 'https://guitar.services',
     siteName: 'Guitar Services',
     type: 'website',
@@ -25,73 +26,80 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: HOME_PAGE.title,
-    description:
-      'Two guitar books, a signal chain reference, chord libraries, and AI practice tools, all by one guitarist who builds.',
+    description: HOME_PAGE.description,
     images: GUITAR_SERVICES_TWITTER_IMAGES,
   },
 };
 
 export default function GuitarServicesPage() {
   return (
-    <div className="mx-auto max-w-[1080px] px-6 py-16">
+    <div className="mx-auto max-w-[1220px] px-5 py-6 sm:px-10 lg:px-14">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(guitarServicesSchema) }}
       />
       <GuitarServicesNav current={HOME_PAGE.path} />
-      <header className="mb-14 max-w-2xl">
-        <p className="mb-4 font-mono text-xs uppercase tracking-widest opacity-60">
-          guitar.services · a Suede AI surface
-        </p>
-        <h1 className="mb-5 text-4xl font-bold leading-tight md:text-5xl">
-          Guitar books, guides and practice tools by Jason Colapietro
-        </h1>
-        <p className="text-lg leading-relaxed opacity-80">
-          Jason Colapietro, founder of Suede AI, is a self-taught guitarist who wrote the
-          books, built the references, and shipped the tools. Two published guitar volumes, an
-          engineering-grade signal chain reference, chord libraries, an AI practice coach, and a
-          network for musicians. All of it live, all of it by one person.
-        </p>
+      <header className="grid overflow-hidden border border-rule bg-ink-1 md:grid-cols-[1fr_1.1fr]">
+        <div className="flex flex-col items-start justify-center gap-5 p-6 sm:p-9 lg:p-12">
+          <h1 className="font-display text-[clamp(2.3rem,5vw,4.7rem)] leading-[0.99]">
+            Guitar setup &amp; pedalboard troubleshooting
+          </h1>
+          <p className="max-w-md leading-relaxed text-paper-mute">
+            A silent board, a buzzing fret, a chord that plays sharp. Start with what you hear
+            and work through the checks before changing your rig.
+          </p>
+          <a href={WORKSHOP_PAGE.path} className="inline-flex bg-paper px-5 py-3 text-sm font-bold text-ink-0 hover:underline">
+            Find a troubleshooting guide <span aria-hidden="true" className="ml-3">→</span>
+          </a>
+        </div>
+        <Image src="/guitar-workbench.webp" alt="Bridge, strings and pickup of an electric guitar beside a pedal and patch cable"
+          width={1200} height={800} priority unoptimized
+          className="h-full max-h-[34rem] min-h-0 w-full object-cover md:min-h-[25rem]" />
       </header>
 
-      <section aria-label="Guitar books, guides, and tools">
-        <ul className="grid grid-cols-1 gap-5 md:grid-cols-2">
-          {SURFACES.map((s) => (
-            <li key={s.name}>
-              <a
-                href={s.url}
-                className="block h-full rounded-lg border border-current/15 p-5 transition-opacity hover:opacity-80"
-              >
-                <p className="mb-1 font-mono text-[11px] uppercase tracking-widest opacity-60">
-                  {s.kind}
-                </p>
-                <h2 className="mb-2 text-lg font-semibold">{s.name}</h2>
-                <p className="text-sm leading-relaxed opacity-70">{s.desc}</p>
+      <section aria-labelledby="symptoms-heading" className="mt-12 sm:mt-16">
+        <h2 id="symptoms-heading" className="mb-5 text-3xl font-bold tracking-tight">What are you hearing?</h2>
+        <ul className="grid gap-x-8 border-t border-current/20 sm:grid-cols-2">
+          {WORKSHOP_GUIDES.map((guide) => (
+            <li key={guide.slug} className="border-b border-current/20">
+              <a className="group flex items-center justify-between gap-3 py-4" href={workshopGuidePath(guide.slug)}>
+                <span>
+                  <span className="mb-1 block font-mono text-xs uppercase tracking-wider text-paper-mute">{guide.section}</span>
+                  <span className="font-semibold group-hover:underline">{guide.question}</span>
+                </span>
+                <span aria-hidden="true">→</span>
               </a>
             </li>
           ))}
         </ul>
       </section>
 
-      <section aria-labelledby="reference-heading" className="mt-14">
-        <h2 id="reference-heading" className="mb-2 text-2xl font-semibold">
-          Go deeper on guitar.services
-        </h2>
-        <p className="mb-6 max-w-2xl text-base leading-relaxed opacity-70">
-          Four reference pages open up what the cards above point to: the book&rsquo;s contents,
-          the eight signal chain guides, every chord and scale in the library, and the practice
-          tools with what each one does.
+      <section aria-labelledby="reference-heading" className="mt-12 sm:mt-16">
+        <h2 id="reference-heading" className="mb-3 text-3xl font-bold tracking-tight">The guitar reference shelf</h2>
+        <p className="mb-6 max-w-2xl text-paper-mute">
+          Explore the gear behind a recording with{' '}
+          <a href={`${BOOK_PAGE.path}#samples-heading`} className="underline">four free song workshops</a>
+          {' '}from Jason Colapietro&rsquo;s <cite>The Signal Chain</cite>, or use the library to look up a chord or signal path.
         </p>
-        <ul className="grid grid-cols-1 gap-5 md:grid-cols-2">
+        <ul className="grid gap-4 sm:grid-cols-2">
           {REFERENCE_PAGES.map((page) => (
             <li key={page.path}>
-              <a
-                href={page.path}
-                className="block h-full rounded-lg border border-current/15 p-5 transition-opacity hover:opacity-80"
-              >
-                <h3 className="mb-2 text-lg font-semibold">{page.navLabel}</h3>
-                <p className="text-sm leading-relaxed opacity-70">{page.description}</p>
+              <a href={page.path} className="block h-full border border-rule bg-ink-1 p-5 hover:border-current">
+                <h3 className="mb-2 font-bold">{page.navLabel}</h3>
+                <p className="text-sm leading-relaxed text-paper-mute">{page.description}</p>
               </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="directory-heading" className="mt-12 sm:mt-16">
+        <h2 id="directory-heading" className="mb-5 text-3xl font-bold tracking-tight">Books, lessons and tools</h2>
+        <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
+          {SURFACES.map((surface) => (
+            <li key={surface.name} className="border-t border-current/20 pt-4">
+              <h3 className="font-semibold"><a href={surface.url} className="underline underline-offset-4">{surface.name}</a></h3>
+              <p className="mt-1 text-sm leading-relaxed text-paper-mute">{surface.desc}</p>
             </li>
           ))}
         </ul>
@@ -111,9 +119,9 @@ export default function GuitarServicesPage() {
           <a href="https://github.com/JasonColapietro" className="underline">
             github.com/JasonColapietro
           </a>
-          . Curious how this directory works?{' '}
+          . For more about the workshop and its sources,{' '}
           <a href="/about" className="underline">
-            Read the about page
+            read about Guitar Services
           </a>
           .
         </p>

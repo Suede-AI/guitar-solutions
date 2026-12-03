@@ -2,12 +2,14 @@ import type { Metadata } from 'next';
 import { keywordsFor } from '@/lib/keywords';
 import { GUITAR_SERVICES_OG_IMAGE, GUITAR_SERVICES_TWITTER_IMAGES } from '@/lib/seo';
 import { FAQ, aboutSchema } from '@/lib/about-content';
+import { AUTHOR_BOOKS_CONTEXT, AUTHOR_BOOKS_URL } from '@/lib/guitar-catalog';
 import {
   ABOUT_PAGE,
   BOOK_PAGE,
   CHORDS_PAGE,
   GUIDES_PAGE,
   TOOLS_PAGE,
+  WORKSHOP_PAGE,
 } from '@/lib/guitar-services-pages';
 import { GuitarServicesNav } from '@/components/GuitarServicesNav';
 import { SuedeNetworkFooter } from '@/components/SuedeNetworkFooter';
@@ -45,16 +47,16 @@ export default function AboutPage() {
       <GuitarServicesNav current={ABOUT_PAGE.path} />
       <header className="mb-14 max-w-2xl">
         <p className="mb-4 font-mono text-xs uppercase tracking-widest opacity-60">
-          guitar.services · about this directory
+          guitar.services · about this site
         </p>
         <h1 className="mb-5 text-4xl font-bold leading-tight md:text-5xl">
-          About Guitar Services, Jason Colapietro&rsquo;s guitar directory
+          About Guitar Services
         </h1>
         <p className="text-lg leading-relaxed opacity-80">
-          guitar.services is a directory, not a publication. It links to everything Jason
-          Colapietro has published about guitar: two books, an engineering-grade signal chain
-          reference, chord and scale libraries, and the tools built on top of them. There is one
-          address to remember instead of six.
+          Guitar Services is a free workshop and reference library for guitarists. Use the{' '}
+          <a href={WORKSHOP_PAGE.path} className="underline">troubleshooting guides</a> to trace
+          a signal problem or check an instrument. The library brings together Jason Colapietro&rsquo;s
+          guitar writing, chord references and practice tools.
         </p>
       </header>
 
@@ -68,9 +70,15 @@ export default function AboutPage() {
             <a href="/" className="underline">
               home page
             </a>{' '}
-            lists every surface: the two books, the guide library, the chord and scale
-            references, Strumly, and the iOS app. Each entry links straight to that surface.
-            This domain does not duplicate the content itself.
+            lists every surface: The Signal Chain, its publication history, the guide library,
+            the chord and scale references, Strumly, and the iOS app. Each entry links straight to that surface.
+            Workshop pages include their own checks, observation worksheets and sources.
+          </p>
+          <p>
+            {AUTHOR_BOOKS_CONTEXT} See the{' '}
+            <a href={AUTHOR_BOOKS_URL} className="underline">
+              current book catalog on his founder page
+            </a>.
           </p>
           <p>
             Four reference pages go one level deeper, summarizing rather than copying:{' '}
@@ -85,7 +93,7 @@ export default function AboutPage() {
             <a href={CHORDS_PAGE.path} className="underline">
               chord and scale library
             </a>{' '}
-            indexes every chord and scale on guitarchords.info, and the{' '}
+            indexes selected chords and scales from guitarchords.info, and the{' '}
             <a href={TOOLS_PAGE.path} className="underline">
               practice tools
             </a>{' '}

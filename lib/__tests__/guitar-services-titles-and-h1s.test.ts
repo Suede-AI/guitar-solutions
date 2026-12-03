@@ -27,11 +27,13 @@ const PAGE_MODULES: Record<string, () => Promise<PageModule>> = {
   '/signal-chain-guides': () => import('../../app/signal-chain-guides/page') as Promise<PageModule>,
   '/chords-and-scales': () => import('../../app/chords-and-scales/page') as Promise<PageModule>,
   '/practice-tools': () => import('../../app/practice-tools/page') as Promise<PageModule>,
+  '/workshop': () => import('../../app/workshop/page') as Promise<PageModule>,
   '/notes': () => import('../../app/notes/page') as Promise<PageModule>,
 };
 
 const H1_TOPIC: Record<string, RegExp> = {
-  '/': /^Guitar books, guides and practice tools/,
+  '/': /^Guitar setup &(?:amp;)? pedalboard troubleshooting/i,
+  '/workshop': /^Guitar troubleshooting workshop/i,
   '/about': /^About Guitar Services/,
   '/the-signal-chain': /^The Signal Chain book: contents/,
   '/signal-chain-guides': /guitar signal chain/,

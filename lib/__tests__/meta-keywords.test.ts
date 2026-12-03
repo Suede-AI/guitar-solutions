@@ -16,6 +16,8 @@ const INDEXABLE = [
   ['app/practice-tools/page.tsx', 'practice-tools'],
   ['app/notes/page.tsx', 'notes'],
   ['app/notes/[slug]/page.tsx', 'notes'],
+  ['app/workshop/page.tsx', 'workshop'],
+  ['app/workshop/[slug]/page.tsx', 'workshop-guide'],
   ['app/layout.tsx', 'default'],
 ] as const;
 

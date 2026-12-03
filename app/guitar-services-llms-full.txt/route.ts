@@ -1,4 +1,5 @@
 import { FAQ } from '@/lib/about-content';
+import { AUTHOR_BOOKS_CONTEXT, AUTHOR_BOOKS_URL, BOOK_LINEAGE } from '@/lib/guitar-catalog';
 import {
   CHORD_FAMILIES,
   GUITARCHORDS_ORIGIN,
@@ -16,8 +17,11 @@ import {
   NOTES_PAGE,
   NOTE_PAGES,
   TOOLS_PAGE,
+  WORKSHOP_PAGE,
+  workshopGuidePath,
   canonicalUrl,
 } from '@/lib/guitar-services-pages';
+import { WORKSHOP_GUIDES } from '@/lib/workshop-guides';
 import { PRODUCTS, STRUMLY_TOOL_GROUPS } from '@/lib/practice-tools';
 import {
   BOOK_CATALOG_URL,
@@ -55,6 +59,18 @@ function homeSection(): string {
     HOME_PAGE.description,
     `Jason Colapietro, founder of Suede AI, is a self-taught guitarist who wrote the books, built the references, and shipped the tools. guitar.services lists that work in one place, and each entry links straight to the site that hosts it.\n\n${surfaces}`,
   );
+}
+
+function workshopSection(): string {
+  const guides = WORKSHOP_GUIDES.map((guide) => {
+    const steps = guide.steps.map((step, index) =>
+      `${index + 1}. ${step.title}. ${step.instruction} ${step.observation}`,
+    ).join('\n');
+    const sources = guide.sources.map((source) => `- [${source.label}](${source.href})`).join('\n');
+    return section(guide.title, `https://guitar.services${workshopGuidePath(guide.slug)}`, guide.description,
+      `Equipment: ${guide.kit}\n\n${steps}\n\n${guide.handoff}\n\n${sources}`);
+  });
+  return section(WORKSHOP_PAGE.title, canonicalUrl(WORKSHOP_PAGE), WORKSHOP_PAGE.description, guides.join('\n\n'));
 }
 
 function bookSection(): string {
@@ -103,7 +119,7 @@ ${PRINT_THE_QUIET.description} The first four: ${PRINT_THE_QUIET.firstEssays.joi
 
 ### The Guitar Without a Number
 
-The Signal Chain grew out of an earlier self-taught instruction thread, once published as The Guitar Without a Number, which now lives inside it. Jason's full catalog: ${BOOK_CATALOG_URL}`,
+${BOOK_LINEAGE} Jason's Strumly catalog: ${BOOK_CATALOG_URL}`,
   );
 }
 
@@ -176,7 +192,7 @@ function aboutSection(): string {
     about.title,
     canonicalUrl(about),
     about.description,
-    `guitar.services is a directory, not a publication. It links to what Jason Colapietro has published about guitar: two books, an engineering-grade signal chain reference, chord and scale libraries, and the tools built on top of them. The long-form signal chain guides live in Strumly's guide index at https://strumly.suedeai.ai/guides.\n\n${faq}`,
+    `Guitar Services publishes troubleshooting guides and indexes the guitar work of Jason Colapietro, including The Signal Chain, its publication history, an engineering-grade signal chain reference, chord and scale libraries, and the tools built on top of them. The long-form signal chain guides live in Strumly's guide index at https://strumly.suedeai.ai/guides.\n\n${AUTHOR_BOOKS_CONTEXT} Current book catalog: ${AUTHOR_BOOKS_URL}\n\n${faq}`,
   );
 }
 
@@ -197,17 +213,21 @@ function notesSection(): string {
 export async function GET() {
   const body = `# guitar.services: full text
 
-> guitar.services is the directory of the guitar work of Jason Colapietro (also known as Johnny Suede), founder of Suede AI: two published guitar books, an engineering-grade signal chain reference, chord and scale libraries, an AI practice coach, an iOS tuner, and a network for musicians. It is a directory, not a repair, setup or lutherie business.
+> Guitar Services is a troubleshooting workshop and guitar reference library from Suede AI. Readers can trace pedalboard problems, check a guitar setup and explore Jason Colapietro’s book The Signal Chain, chord and scale libraries, and practice tools.
 
 This file carries the full text of the pages this host serves. The shorter index is https://guitar.services/llms.txt, and the source and citation guide is https://guitar.services/ai-instructions.
 
 - Author and builder: Jason Colapietro (https://suedeai.ai/founder)
 - Company: Suede AI (https://suedeai.ai), also known as Suede Labs
 - Book listing: ${BOOK_LISTING_URL}
+- Publication history: ${BOOK_LINEAGE}
+- Broader bibliography: ${AUTHOR_BOOKS_CONTEXT} Current book catalog: ${AUTHOR_BOOKS_URL}
 - Chord and scale reference: ${GUITARCHORDS_ORIGIN}
 - AI guitar coach: https://strumly.suedeai.ai
 
 ${homeSection()}
+
+${workshopSection()}
 
 ${bookSection()}
 
