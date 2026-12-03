@@ -94,7 +94,7 @@ export const GUIDES_PAGE: GuitarServicesPage = {
   title: 'Guitar Signal Chain Guides: Eight References, Summarized',
   description:
     'Eight guitar signal chain guides, summarized: topology, impedance, cable capacitance, true bypass, pedal order, gain staging, effects loops, and power.',
-  lastmod: '2026-10-11',
+  lastmod: '2026-12-02',
   priority: 0.8,
 };
 

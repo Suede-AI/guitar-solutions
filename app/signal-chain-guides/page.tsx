@@ -7,6 +7,7 @@ import {
   TOOLS_PAGE,
   canonicalUrl,
   referencePageSchema,
+  workshopGuidePath,
 } from '@/lib/guitar-services-pages';
 import { keywordsFor } from '@/lib/keywords';
 import { GUITAR_SERVICES_OG_IMAGE, GUITAR_SERVICES_TWITTER_IMAGES } from '@/lib/seo';
@@ -99,6 +100,34 @@ export default function SignalChainGuidesPage() {
         </p>
       </header>
 
+      <section aria-labelledby="pedal-order" className="mb-12 max-w-3xl">
+        <h2 id="pedal-order" className="mb-3 text-2xl font-semibold">Guitar pedal order for a four-pedal board</h2>
+        <p className="mb-3 leading-relaxed">
+          For a clean amp, try this guitar signal chain as a starting point. The arrows show the audio
+          path from each output to the next input.
+        </p>
+        <p className="mb-4 border-y border-current/20 py-3 font-mono text-sm leading-loose">
+          Guitar → tuner → overdrive → chorus → delay → amp input
+        </p>
+        <p className="mb-5 leading-relaxed">
+          Play a short chord and mute the strings. With delay after overdrive, each echo repeats the
+          driven chord. Move delay before overdrive and the echoes can push the drive along with your
+          next note. Turn the amp down when changing cables and compare at the same listening level.
+          If your distortion comes from the amp, the{' '}
+          <a href={workshopGuidePath('four-cable-method')} className="underline">four cable method worksheet</a>{' '}
+          shows how a processor can put delay after the amp’s preamp.
+        </p>
+        <h3 className="mb-2 text-lg font-semibold">What does a buffer pedal do when the board is bypassed?</h3>
+        <p className="leading-relaxed">
+          True bypass connects a pedal’s input to its output while the effect is off. A buffer
+          stays active and can help a passive pickup drive the cable that follows it.
+          Compare a short cable straight to the amp with the same guitar through the bypassed board.
+          If the second path loses treble, try a buffered pedal early in that path and repeat the
+          comparison. For pickup-sensitive fuzz and long cable runs, read the{' '}
+          <a href={strumlyGuideUrl('true-bypass-vs-buffered')} className="underline">Strumly guide to true bypass and buffers</a>.
+        </p>
+      </section>
+
       {GUIDE_GROUPS.map((group) => (
         <section key={group.heading} aria-label={group.heading} className="mb-12">
           <h2 className="mb-2 text-2xl font-semibold">{group.heading}</h2>
@@ -117,6 +146,12 @@ export default function SignalChainGuidesPage() {
           Put it on a board
         </h2>
         <div className="space-y-4 text-base leading-relaxed opacity-80">
+          <p>
+            If you want a longer decay after the last chord, test a reverb after your drive.
+            Stop the strings on beat four and listen for how much of the tail covers the next downbeat.
+            Suede Social’s <a href="https://suede.social/guides/best-guitar-reverb-pedals" className="underline">guitar reverb pedal comparison</a>
+            {' '}can help you choose a type of reverb to try on that passage.
+          </p>
           <p>
             Strumly&rsquo;s{' '}
             <a href="https://strumly.suedeai.ai/rig" className="underline">

@@ -100,8 +100,7 @@ export default function ChordsAndScalesPage() {
           Chords
         </h2>
         <p className="mb-8 max-w-3xl text-base leading-relaxed opacity-70">
-          {LIBRARY_CHORDS.length} shapes in seven families, all in standard tuning. The full chart
-          is at{' '}
+          {LIBRARY_CHORDS.length} shapes in seven families, all in standard tuning. For chord diagrams and alternate shapes, open{' '}
           <a href={CHORDS_SECTION.url} className="underline">
             {CHORDS_SECTION.title}
           </a>
@@ -222,6 +221,13 @@ export default function ChordsAndScalesPage() {
             The Signal Chain
           </a>{' '}
           pair each rig and tone recipe with the tab.
+        </p>
+        <p className="mt-4 text-base leading-relaxed opacity-80">
+          Try G, C and D from the chart. Once you can change among them, use the{' '}
+          <a href={GUITARCHORDS_ORIGIN + '/easy-songs'} className="underline">easy songs by chord set</a>
+          {' '}to find something you can play with those three shapes. To write your own verse,
+          open the <a href={GUITARCHORDS_ORIGIN + '/keys/g-major'} className="underline">chords in G major</a>,
+          add Em, and compare how a fourth bar of D sounds before starting again on G.
         </p>
         <p className="mt-4 text-sm opacity-60">
           Library contents as published on {GUITARCHORDS_ORIGIN.replace('https://', '')} on 11
