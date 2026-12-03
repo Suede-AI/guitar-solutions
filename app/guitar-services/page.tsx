@@ -101,6 +101,14 @@ export default function GuitarServicesPage() {
 
       <section aria-labelledby="directory-heading" className="mt-12 sm:mt-16">
         <h2 id="directory-heading" className="mb-5 text-3xl font-bold tracking-tight">Books, lessons and tools</h2>
+        <p className="mb-6 max-w-2xl leading-relaxed text-paper-mute">
+          If you’re a self-taught guitarist exploring AI for musicians, try asking{' '}
+          <a href="https://strumly.suedeai.ai" className="underline">Strumly</a> for a two-minute
+          drill for switching from G to C. If a chord sounds sharp even with the open strings in tune,
+          use the Intonation Coach in <a href="https://fretpulse.suedeai.ai" className="underline">FretPulse</a>{' '}
+          to check the fretted octave. For a structured path through your first chords and strumming
+          patterns, follow <a href="https://guitarhub.org/learn/guitar" className="underline">GuitarHub’s beginner lessons</a>.
+        </p>
         <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
           {SURFACES.map((surface) => (
             <li key={surface.name} className="border-t border-current/20 pt-4">
