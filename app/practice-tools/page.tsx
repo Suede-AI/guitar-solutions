@@ -11,7 +11,7 @@ import {
   referencePageSchema,
 } from '@/lib/guitar-services-pages';
 import { keywordsFor } from '@/lib/keywords';
-import { PRODUCTS, STRUMLY_TOOL_GROUPS } from '@/lib/practice-tools';
+import { PRACTICE_PATHS, PRODUCTS, STRUMLY_TOOL_GROUPS } from '@/lib/practice-tools';
 import { GUITAR_SERVICES_OG_IMAGE, GUITAR_SERVICES_TWITTER_IMAGES } from '@/lib/seo';
 
 const PAGE_URL = canonicalUrl(TOOLS_PAGE);
@@ -57,12 +57,33 @@ export default function PracticeToolsPage() {
           AI guitar practice tools: a coach, tuners and trainers
         </h1>
         <p className="text-lg leading-relaxed opacity-80">
-          Suede AI builds guitar practice tools at three levels: a coach that listens and
-          remembers, browser tools that need no account, and lessons with a plan attached. Below
-          are the five sites, then the {toolCount} Strumly tools, each with what its own page says
-          it does.
+          Choose something to work on today, from your first chord change to a chorus
+          you can sing and play. Each exercise leads to a lesson you can follow with
+          your guitar in hand. The <a href="#strumly-heading" className="underline">toolkit</a>{' '}
+          includes {toolCount} browser tools for tuning, timing and recording.
         </p>
       </header>
+
+      <section aria-labelledby="practice-paths" className="mb-14">
+        <h2 id="practice-paths" className="mb-6 text-2xl font-semibold">
+          What would you like to play better?
+        </h2>
+        <div className="grid gap-x-10 gap-y-8 md:grid-cols-2">
+          {PRACTICE_PATHS.map((path) => (
+            <section key={path.id} aria-labelledby={path.id} className="border-t border-current/20 pt-4">
+              <h3 id={path.id} className="mb-2 text-lg font-semibold">{path.title}</h3>
+              <p className="mb-3 leading-relaxed">{path.drill}</p>
+              <ul className="space-y-2 text-sm">
+                {path.lessons.map((lesson) => (
+                  <li key={lesson.url}>
+                    <a href={lesson.url} className="underline">{lesson.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </section>
 
       <section aria-labelledby="products-heading" className="mb-14">
         <h2 id="products-heading" className="mb-6 text-2xl font-semibold">

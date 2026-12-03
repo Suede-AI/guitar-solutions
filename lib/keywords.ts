@@ -41,8 +41,8 @@ const PAGE_KEYWORDS = {
     'GuitarHub',
     'FretPulse',
   ],
-  workshop: ['guitar troubleshooting', 'pedalboard troubleshooting', 'guitar setup checks'],
-  'workshop-guide': ['guitar setup', 'guitar troubleshooting guide'],
+  workshop: ['guitar troubleshooting', 'pedalboard troubleshooting', 'guitar setup service', 'guitar repair service', 'band rehearsal'],
+  'workshop-guide': ['guitar workshop'],
   // guitar.services/about: what the directory is and where the guides moved.
   about: [
     'about guitar services',
@@ -72,6 +72,8 @@ const PAGE_KEYWORDS = {
   // guitar.services/signal-chain-guides: the eight guides, summarized.
   'signal-chain-guides': [
     'guitar signal chain',
+    'guitar pedal order',
+    'true bypass',
     'guitar signal chain guide',
     'pedalboard order',
     'gain staging',
@@ -133,10 +135,10 @@ const PAGE_KEYWORDS = {
 export type KeywordPage = keyof typeof PAGE_KEYWORDS;
 
 /** Page terms first, brand terms appended, case-insensitive dedupe. */
-export function keywordsFor(page: KeywordPage): string[] {
+export function keywordsFor(page: KeywordPage, topics: readonly string[] = []): string[] {
   const seen = new Set<string>();
   const out: string[] = [];
-  for (const term of [...PAGE_KEYWORDS[page], ...BRAND_KEYWORDS]) {
+  for (const term of [...topics, ...PAGE_KEYWORDS[page], ...BRAND_KEYWORDS]) {
     const key = term.toLowerCase();
     if (seen.has(key)) continue;
     seen.add(key);

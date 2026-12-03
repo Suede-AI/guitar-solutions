@@ -22,7 +22,7 @@ import {
   canonicalUrl,
 } from '@/lib/guitar-services-pages';
 import { WORKSHOP_GUIDES } from '@/lib/workshop-guides';
-import { PRODUCTS, STRUMLY_TOOL_GROUPS } from '@/lib/practice-tools';
+import { PRACTICE_PATHS, PRODUCTS, STRUMLY_TOOL_GROUPS } from '@/lib/practice-tools';
 import {
   BOOK_CATALOG_URL,
   BOOK_FACTS,
@@ -172,6 +172,9 @@ ${tools}`,
 }
 
 function toolsSection(): string {
+  const paths = PRACTICE_PATHS.map(({ title, drill, lessons }) =>
+    [`### ${title}`, drill, ...lessons.map(({ label, url }) => `- [${label}](${url})`)].join('\n\n')
+  ).join('\n\n');
   const products = PRODUCTS.map((p) => `- **${p.name}** (${p.url}): ${p.does}`).join('\n');
   const groups = STRUMLY_TOOL_GROUPS.map(
     (g) =>
@@ -181,7 +184,7 @@ function toolsSection(): string {
     TOOLS_PAGE.title,
     canonicalUrl(TOOLS_PAGE),
     TOOLS_PAGE.description,
-    `${products}\n\n## Strumly's browser toolkit\n\n${groups}`,
+    `${paths}\n\n${products}\n\n## Strumly's browser toolkit\n\n${groups}`,
   );
 }
 

@@ -66,6 +66,59 @@ export const PRODUCTS: readonly PracticeTool[] = [
   },
 ];
 
+export const PRACTICE_PATHS = [
+  {
+    id: 'adult-beginner',
+    title: 'Fit guitar into a working week',
+    drill: 'Pick a time you can keep on three days this week. In the first session, form an E minor chord and pick each string separately. Next time, add A minor and see if both chords still ring clearly when you switch.',
+    lessons: [
+      { label: 'GuitarHub’s first-month plan for adult beginners', url: 'https://guitarhub.org/how-to-learn-guitar-as-an-adult' },
+    ],
+  },
+  {
+    id: 'practice-a-change',
+    title: 'Fix a chord change that keeps arriving late',
+    drill: 'Find the last beat you can play cleanly before the change. Loop that beat and the first beat of the next chord. Slow the click until both land together, then bring the surrounding bar back in. Write down the tempo for tomorrow.',
+    lessons: [
+      { label: 'How to practice guitar effectively', url: 'https://guitarhub.org/how-to-practice-guitar-effectively' },
+    ],
+  },
+  {
+    id: 'sing-and-strum',
+    title: 'Keep the strum going when the vocal comes in',
+    drill: 'Strum one downstroke per beat. Speak the opening phrase over the guitar and notice which syllable meets the next chord change. Sing that short passage with the same downstrokes before restoring the full pattern.',
+    lessons: [
+      { label: 'GuitarHub’s guide to singing and playing at the same time', url: 'https://guitarhub.org/how-to-play-guitar-and-sing-at-the-same-time' },
+    ],
+  },
+  {
+    id: 'vocal-warm-up',
+    title: 'Warm up for the melody you’re about to sing',
+    drill: 'Play the starting note of your chorus and hum it gently. For a short rehearsal, follow the timed routine below. If you want to compare lip trills, humming and vowel slides for a particular phrase, use the exercise comparison.',
+    lessons: [
+      { label: 'Five-minute vocal warm-up', url: 'https://sing.suedeai.ai/guides/5-minute-vocal-warm-up' },
+      { label: 'Compare vocal warm-ups on Suede Sing', url: 'https://sing.suedeai.ai/guides/best-vocal-warm-ups' },
+    ],
+  },
+  {
+    id: 'finish-a-song',
+    title: 'Turn a guitar loop into a song you can finish',
+    drill: 'Record two passes over the same progression. Give the verse a short, repeated phrase and try a longer held note for the chorus. Play the sections back to back. If the chorus is hard to sing twice in a row, adjust the melody or key before polishing the guitar part.',
+    lessons: [
+      { label: 'Write a song on guitar, from progression to finished draft', url: 'https://guitarhub.org/how-to-write-a-song-on-guitar' },
+      { label: 'Write a melody that fits your voice', url: 'https://sing.suedeai.ai/guides/songwriting-tips-for-singers' },
+    ],
+  },
+  {
+    id: 'ask-for-feedback',
+    title: 'Get a useful second ear on your demo',
+    drill: 'Record the last line of the verse and the first line of the chorus in one take. Include the key and tempo, then ask one question a listener can answer from the clip, such as “Can you tell where the chorus begins?” Use the answers to choose one change for the next take.',
+    lessons: [
+      { label: 'Prepare a work-in-progress demo for feedback on Suede Social', url: 'https://suede.social/guides/songwriting-tips#post-a-demo' },
+    ],
+  },
+] as const;
+
 export interface ToolGroup {
   heading: string;
   intro: string;
@@ -251,6 +304,7 @@ export const STRUMLY_TOOL_GROUPS: readonly ToolGroup[] = [
 export function allPracticeToolUrls(): string[] {
   return [
     ...PRODUCTS.map((p) => p.url),
+    ...PRACTICE_PATHS.flatMap((path) => path.lessons.map((lesson) => lesson.url)),
     ...STRUMLY_TOOL_GROUPS.flatMap((g) => g.tools.map((t) => t.url)),
   ];
 }

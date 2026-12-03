@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { generateMetadata } from '../../app/workshop/[slug]/page';
+import { WORKSHOP_GUIDES } from '../workshop-guides';
 import { BRAND_KEYWORDS, KEYWORD_PAGES, keywordsFor } from '../keywords';
 
 // The indexable pages guitar.services serves (middleware.ts lets only these
@@ -17,7 +19,6 @@ const INDEXABLE = [
   ['app/notes/page.tsx', 'notes'],
   ['app/notes/[slug]/page.tsx', 'notes'],
   ['app/workshop/page.tsx', 'workshop'],
-  ['app/workshop/[slug]/page.tsx', 'workshop-guide'],
   ['app/layout.tsx', 'default'],
 ] as const;
 
@@ -25,6 +26,13 @@ describe('meta keywords', () => {
   it.each(INDEXABLE)('%s sets keywords from the central map', (path, page) => {
     const source = readFileSync(resolve(process.cwd(), path), 'utf8');
     expect(source).toContain(`keywords: keywordsFor('${page}')`);
+  });
+
+  it.each(WORKSHOP_GUIDES)('$slug emits its own topics alongside the workshop and brand terms', async (guide) => {
+    const metadata = await generateMetadata({ params: Promise.resolve({ slug: guide.slug }) });
+    expect(guide.keywords.length).toBeGreaterThan(0);
+    expect(metadata.keywords).toEqual(keywordsFor('workshop-guide', guide.keywords));
+    expect(metadata.keywords).toEqual(expect.arrayContaining([...guide.keywords, ...BRAND_KEYWORDS]));
   });
 
   it.each(KEYWORD_PAGES)('%s list is non-empty, brand-tagged, and deduped', (page) => {

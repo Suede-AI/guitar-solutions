@@ -3,6 +3,7 @@ import type { WorkshopGuide } from './workshop-guides';
 export const REHEARSAL_GUIDES: WorkshopGuide[] = [
   {
     slug: 'soundcheck-guitar-and-vocal-mic',
+    keywords: ['guitar and vocal soundcheck', 'vocal mic feedback'],
     title: 'Soundcheck a vocal mic alongside an amplified guitar',
     description: 'Set the vocal level, position the guitar amp and monitor, and check a chorus from the audience side before the band starts.',
     section: 'Rehearsal',
@@ -41,6 +42,7 @@ export const REHEARSAL_GUIDES: WorkshopGuide[] = [
   },
   {
     slug: 'match-rhythm-and-lead-levels',
+    keywords: ['rhythm and lead guitar levels', 'guitar patch volume'],
     title: 'Set repeatable rhythm and lead guitar patch levels',
     description: 'Build a matched pair of patches, test the solo lift against a band and save levels you can recall at the next rehearsal.',
     section: 'Rehearsal',
@@ -79,6 +81,7 @@ export const REHEARSAL_GUIDES: WorkshopGuide[] = [
   },
   {
     slug: 'record-comparable-guitar-takes',
+    keywords: ['record guitar takes', 'compare guitar tone'],
     title: 'Record two guitar takes a bandmate can compare',
     description: 'Keep the riff, recording position and input level fixed, then ask a bandmate one question about the change between takes.',
     section: 'Rehearsal',
@@ -118,6 +121,7 @@ export const REHEARSAL_GUIDES: WorkshopGuide[] = [
   },
   {
     slug: 'rehearse-count-ins-and-stops',
+    keywords: ['band count-in', 'vocal pickup', 'band rehearsal cues'],
     title: 'Rehearse clean count-ins and stops with a singer',
     description: 'Agree on the pickup, downbeat and release beat, then practice a two-bar passage until the singer and guitarist can cue it together.',
     section: 'Rehearsal',

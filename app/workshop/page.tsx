@@ -92,6 +92,23 @@ export default function WorkshopPage() {
         </section>
       ))}
 
+      <section className={styles.shelf} aria-labelledby="setup-or-repair">
+        <header>
+          <h2 id="setup-or-repair">Before you book a guitar setup or repair</h2>
+        </header>
+        <div className="max-w-2xl space-y-3 leading-relaxed">
+          <p>A guitar setup service typically checks neck relief, string height and intonation.
+            If the strings feel high or notes play sharp, bring the string gauge and tuning you use.
+            Measure the <a className="underline" href={workshopGuidePath('fret-buzz-by-location')}>guitar action</a>{' '}
+            or run the <a className="underline" href={workshopGuidePath('fretted-notes-sharp')}>12th-fret intonation check</a>{' '}
+            and keep the readings on your worksheet.</p>
+          <p>For a cracked joint, a lifting bridge or a failed output jack, ask a guitar repair
+            service to inspect the instrument and quote the work. Ask which adjustments the shop
+            includes in a setup and whether it will check with you before replacing parts.
+            Arrange the appointment directly with your chosen shop.</p>
+        </div>
+      </section>
+
       <p className={styles.reference}>For the principles behind these checks, read the{' '}
         <a href="/signal-chain-guides">signal chain reference</a> on gain, impedance, power and effects loops.</p>
       <ReferencePageFooter current={WORKSHOP_PAGE.path} />

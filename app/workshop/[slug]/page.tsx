@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: { absolute: guide.title },
     description: guide.description,
-    keywords: keywordsFor('workshop-guide'),
+    keywords: keywordsFor('workshop-guide', guide.keywords),
     alternates: { canonical: url },
     openGraph: {
       title: guide.title, description: guide.description, url,
@@ -110,7 +110,7 @@ export default async function WorkshopGuidePage({ params }: Props) {
         </div>
         {guide.nextSteps?.length ? (
           <section className={styles.practice} aria-labelledby="next-practice">
-            <h2 id="next-practice">Try it at rehearsal</h2>
+            <h2 id="next-practice">{isRehearsal ? 'Try it at rehearsal' : 'Continue the setup check'}</h2>
             <ul>
               {guide.nextSteps.map((link) => (
                 <li key={link.href}>

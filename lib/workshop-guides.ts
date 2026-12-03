@@ -4,6 +4,7 @@ export interface WorkshopGuide {
   slug: string;
   title: string;
   description: string;
+  keywords: string[];
   section: 'Pedalboards' | 'Guitar setup' | 'Rehearsal';
   question: string;
   kit: string;
@@ -17,6 +18,7 @@ export interface WorkshopGuide {
 export const WORKSHOP_GUIDES: WorkshopGuide[] = [
   {
     slug: 'silent-pedalboard',
+    keywords: ['silent pedalboard', 'pedalboard has no sound', 'guitar signal chain troubleshooting'],
     title: 'How to find the break in a silent pedalboard',
     description: 'Trace a silent guitar rig from a working amp input to the first pedal or patch cable that stops the sound.',
     section: 'Pedalboards',
@@ -52,6 +54,7 @@ export const WORKSHOP_GUIDES: WorkshopGuide[] = [
   },
   {
     slug: 'pedal-volume-drop',
+    keywords: ['guitar pedal volume drop', 'pedal gain staging', 'effect level vs bypass'],
     title: 'Why the guitar gets quieter when a pedal turns on',
     description: 'Compare bypass and effect levels, then test the pedal alone and in a stack to find where the volume drops.',
     section: 'Pedalboards',
@@ -83,6 +86,7 @@ export const WORKSHOP_GUIDES: WorkshopGuide[] = [
   },
   {
     slug: 'noisy-pedalboard',
+    keywords: ['pedalboard hum', 'pedalboard power supply noise', 'guitar signal chain noise'],
     title: 'Trace hum, hiss or whine on a pedalboard',
     description: 'Compare the guitar and amp on their own, then isolate a noisy pedal, a shared power connection or interference in the room.',
     section: 'Pedalboards',
@@ -114,7 +118,8 @@ export const WORKSHOP_GUIDES: WorkshopGuide[] = [
   },
   {
     slug: 'four-cable-method',
-    title: 'Wire and test the four-cable method',
+    keywords: ['four cable method', 'guitar effects loop', 'multi-effects routing'],
+    title: 'Four cable method for guitar: wire and test an effects loop',
     description: 'Connect a multi-effects unit to an amp’s input and effects loop, then verify that the amp preamp sits between your effects.',
     section: 'Pedalboards',
     question: 'Where do the four cables go on my processor and amp?',
@@ -150,7 +155,8 @@ export const WORKSHOP_GUIDES: WorkshopGuide[] = [
   },
   {
     slug: 'fretted-notes-sharp',
-    title: 'Open strings in tune, fretted notes sharp',
+    keywords: ['guitar setup intonation', 'guitar intonation', '12th fret sharp'],
+    title: 'Guitar intonation check: why fretted notes sound sharp',
     description: 'Use a tuner to compare the open string, 12th-fret harmonic and fretted octave, then check whether the error is confined to the first few frets.',
     section: 'Guitar setup',
     question: 'Why do fretted notes sound sharp after tuning?',
@@ -177,15 +183,19 @@ export const WORKSHOP_GUIDES: WorkshopGuide[] = [
       { label: 'Fender on comparing the fretted octave and harmonic', href: 'https://www.fender.com/articles/maintenance/intonation-101' },
       { label: 'Taylor acoustic setup workshop with John LeVan', href: 'https://blog.taylorguitars.com/acoustic-guitar-setup-workshop-with-john-levan' },
     ],
+    nextSteps: [
+      { label: 'Compare readings with FretPulse’s Intonation Coach', href: 'https://fretpulse.suedeai.ai', reason: 'Open Intonation Coach and repeat the open-string and fretted-octave comparison. Bring your per-string results to a guitar setup service if the sharpness repeats with stable tuning.' },
+    ],
     related: ['fret-buzz-by-location', 'pedal-volume-drop'],
   },
   {
     slug: 'fret-buzz-by-location',
-    title: 'Find where a guitar string buzzes',
-    description: 'Map fret buzz by string, fret and picking strength to distinguish open-string buzz, one dead spot and a wider setup problem.',
+    keywords: ['guitar action', 'fret buzz', 'guitar string height'],
+    title: 'Check guitar action and map fret buzz by string',
+    description: 'Measure guitar action and map fret buzz by string, fret and picking strength. Bring the measurements to a setup or repair appointment.',
     section: 'Guitar setup',
     question: 'Why does my guitar buzz only on certain frets?',
-    kit: 'A tuner, your normal pick and paper for a fret map. Use a clean amp if the guitar is electric.',
+    kit: 'A tuner, your normal pick, a string-action gauge or a ruler graduated from its edge, and paper for a fret map. Use a clean amp if the guitar is electric.',
     steps: [
       {
         title: 'Make the noise repeatable',
@@ -202,11 +212,19 @@ export const WORKSHOP_GUIDES: WorkshopGuide[] = [
         instruction: 'Move up the affected string one fret at a time. Write down the last clean note below the buzz and the first clean note above it. Repeat over that range on adjacent strings. Mark any spot where a bent note dies even though the unbent note rings.',
         observation: 'One repeatable dead spot gives a repairer a small region to inspect for uneven or worn frets. A broad band across several strings calls for measuring relief and action together. A note’s location alone is insufficient to choose a truss-rod adjustment.',
       },
+      {
+        title: 'Measure the action before changing the bridge',
+        instruction: 'Guitar action is the gap from the top of a fret to the underside of a string. With the guitar tuned and held in playing position, leave the strings open. Rest a string-action gauge on the 12th fret and read the gap under the low and high E strings. Record the fret and units with both readings. If your maker specifies another fret or a capo, take a separate reading using that method.',
+        observation: 'Compare with an earlier buzz-free measurement taken the same way. A lower reading and a broad patch of buzz after a gauge or tuning change give a technician a reason to check action and relief together. One dead note among clean neighbors calls for inspection of those frets before raising the entire bridge.',
+      },
     ],
     handoff: 'Take the fret map and a short recording at your usual playing strength to the shop if notes choke, the buzz reaches the amp or it persists across new strings. Include any recent string-gauge, tuning or humidity change so the repairer can reproduce the conditions.',
     sources: [
       { label: 'Fender on nut, fret and setup causes of buzz', href: 'https://www.fender.com/articles/maintenance/buzz-off-how-to-deal-with-fret-buzz' },
       { label: 'Taylor on isolating string buzz', href: 'https://www.taylorguitars.com/support/repair/fixing-string-buzz' },
+    ],
+    nextSteps: [
+      { label: 'Log a setup baseline in FretPulse', href: 'https://fretpulse.suedeai.ai', reason: 'Choose Setup Baseline to record the action and relief you measured. Keep the same measurement method so the next reading is comparable.' },
     ],
     related: ['fretted-notes-sharp', 'noisy-pedalboard'],
   },
