@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { GuitarServicesNav } from '@/components/GuitarServicesNav';
 import { ReferencePageFooter } from '@/components/ReferencePageFooter';
-import { GUITAR_SERVICES_ORIGIN, WORKSHOP_PAGE, canonicalUrl, workshopGuidePath } from '@/lib/guitar-services-pages';
+import { GUITAR_SERVICES_ORIGIN, WORKSHOP_PAGE, canonicalUrl, workshopGuidePath, workshopSectionId } from '@/lib/guitar-services-pages';
 import { keywordsFor } from '@/lib/keywords';
 import { GUITAR_SERVICES_OG_IMAGE, GUITAR_SERVICES_TWITTER_IMAGES } from '@/lib/seo';
 import { WORKSHOP_GUIDES } from '@/lib/workshop-guides';
@@ -43,6 +43,7 @@ export default async function WorkshopGuidePage({ params }: Props) {
   const { slug } = await params;
   const guide = WORKSHOP_GUIDES.find((item) => item.slug === slug);
   if (!guide) notFound();
+  const isRehearsal = guide.section === 'Rehearsal';
   const path = workshopGuidePath(guide.slug);
   const url = GUITAR_SERVICES_ORIGIN + path;
   const related = WORKSHOP_GUIDES.filter((item) => guide.related.some((slug) => slug === item.slug));
@@ -61,7 +62,7 @@ export default async function WorkshopGuidePage({ params }: Props) {
       <WorkshopTrail guide={guide} />
       <article>
         <header className={styles.guideHero}>
-          <a className={styles.category} href={WORKSHOP_PAGE.path + (guide.section === 'Pedalboards' ? '#pedalboards' : '#guitar-setup')}>
+          <a className={styles.category} href={`${WORKSHOP_PAGE.path}#${workshopSectionId(guide.section)}`}>
             {guide.section}
           </a>
           <h1>{guide.title}</h1>
@@ -96,17 +97,30 @@ export default async function WorkshopGuidePage({ params }: Props) {
             </section>
 
             <section className={styles.worksheet} aria-labelledby="worksheet">
-              <h2 id="worksheet">Technician worksheet</h2>
+              <h2 id="worksheet">{isRehearsal ? 'Band rehearsal worksheet' : 'Technician worksheet'}</h2>
               <p>{guide.handoff}</p>
               <label htmlFor="equipment">Your equipment</label>
-              <textarea id="equipment" name="equipment" rows={2} placeholder="Guitar, amp, pedals or string gauge involved" />
+              <textarea id="equipment" name="equipment" rows={2} placeholder={isRehearsal ? 'Instruments, microphones or recording setup' : 'Guitar, amp, pedals or string gauge involved'} />
               <label htmlFor="observations">What changed during the checks?</label>
-              <textarea id="observations" name="observations" rows={4} placeholder="Record the first check that changed the symptom, and what you heard." />
+              <textarea id="observations" name="observations" rows={4} placeholder={isRehearsal ? 'Note the cue, setting or take you want to repeat at the next rehearsal.' : 'Record the first check that changed the symptom, and what you heard.'} />
               <p className={styles.sheetHint}>Keep a copy before leaving this page. You can also print the guide with your browser.</p>
               <DownloadWorksheet slug={guide.slug} title={guide.title} url={url} steps={guide.steps.map((step) => step.title)} />
             </section>
           </form>
         </div>
+        {guide.nextSteps?.length ? (
+          <section className={styles.practice} aria-labelledby="next-practice">
+            <h2 id="next-practice">Try it at rehearsal</h2>
+            <ul>
+              {guide.nextSteps.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href}>{link.label}</a>
+                  <p>{link.reason}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
       </article>
       <div className={styles.endNotes}>
         <section aria-labelledby="sources">

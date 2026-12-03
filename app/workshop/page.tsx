@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { GuitarServicesNav } from '@/components/GuitarServicesNav';
 import { ReferencePageFooter } from '@/components/ReferencePageFooter';
-import { GUITAR_SERVICES_ORIGIN, WEBSITE_ID, WORKSHOP_PAGE, canonicalUrl, workshopGuidePath } from '@/lib/guitar-services-pages';
+import { GUITAR_SERVICES_ORIGIN, WEBSITE_ID, WORKSHOP_PAGE, canonicalUrl, workshopGuidePath, workshopSectionId } from '@/lib/guitar-services-pages';
 import { keywordsFor } from '@/lib/keywords';
 import { GUITAR_SERVICES_OG_IMAGE, GUITAR_SERVICES_TWITTER_IMAGES } from '@/lib/seo';
 import { WORKSHOP_GUIDES } from '@/lib/workshop-guides';
@@ -30,8 +30,9 @@ export const metadata: Metadata = {
 };
 
 const sections = [
-  { name: 'Pedalboards', id: 'pedalboards', detail: 'Trace the signal from your guitar to the amp.' },
-  { name: 'Guitar setup', id: 'guitar-setup', detail: 'Find where a pitch or string problem first appears.' },
+  { name: 'Pedalboards', detail: 'Trace the signal from your guitar to the amp.' },
+  { name: 'Guitar setup', detail: 'Find where a pitch or string problem first appears.' },
+  { name: 'Rehearsal', detail: 'Set your levels, cue the band and compare what the audience hears.' },
 ] as const;
 
 export default function WorkshopPage() {
@@ -54,11 +55,11 @@ export default function WorkshopPage() {
       <WorkshopTrail />
       <header className={styles.hubHero}>
         <div>
-          <h1>Guitar troubleshooting workshop</h1>
-          <p>Find the symptom you can reproduce. Each guide gives you a sequence of checks,
-            what to listen for, and a worksheet you can take to a technician.</p>
+          <h1>Guitar troubleshooting and rehearsal workshop</h1>
+          <p>Trace a fault at the bench or work through a song with the band. Each guide
+            gives you a test to try, something to listen for, and a worksheet to keep.</p>
           <nav aria-label="Workshop topics" className={styles.jumpLinks}>
-            {sections.map((section) => <a key={section.id} href={'#' + section.id}>{section.name} <span aria-hidden="true">↓</span></a>)}
+            {sections.map((section) => <a key={workshopSectionId(section.name)} href={'#' + workshopSectionId(section.name)}>{section.name} <span aria-hidden="true">↓</span></a>)}
           </nav>
         </div>
         <aside className={styles.signalCard} aria-labelledby="signal-test">
@@ -72,9 +73,9 @@ export default function WorkshopPage() {
       </header>
 
       {sections.map((section) => (
-        <section key={section.id} className={styles.shelf} aria-labelledby={section.id}>
+        <section key={workshopSectionId(section.name)} className={styles.shelf} aria-labelledby={workshopSectionId(section.name)}>
           <header>
-            <h2 id={section.id}>{section.name}</h2>
+            <h2 id={workshopSectionId(section.name)}>{section.name}</h2>
             <p>{section.detail}</p>
           </header>
           <ul className={styles.guideList}>

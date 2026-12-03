@@ -33,7 +33,7 @@ const PAGE_MODULES: Record<string, () => Promise<PageModule>> = {
 
 const H1_TOPIC: Record<string, RegExp> = {
   '/': /^Guitar setup &(?:amp;)? pedalboard troubleshooting/i,
-  '/workshop': /^Guitar troubleshooting workshop/i,
+  '/workshop': /^Guitar troubleshooting and rehearsal workshop/i,
   '/about': /^About Guitar Services/,
   '/the-signal-chain': /^The Signal Chain book: contents/,
   '/signal-chain-guides': /guitar signal chain/,

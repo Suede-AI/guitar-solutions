@@ -34,7 +34,7 @@ export async function GET() {
   const body = `# guitar.services
 
 > Guitar Services is a workshop and reference library from Suede AI. It publishes
-> original pedalboard and guitar setup troubleshooting guides and links to
+> original pedalboard, guitar setup and band rehearsal guides and links to
 > Jason Colapietro’s guitar book, chord references, and practice tools.
 
 ## Source and citation guide
