@@ -19,6 +19,19 @@ export const SUEDE_SIBLING_LINKS = [
   { href: 'https://podcast.suedeai.ai/', label: 'The Suede podcast' },
 ] as const;
 
+// Suede Agent Studio and its four product clusters on suedeai.app/features,
+// then the Studio's course and clip sites (cross-site linking, 2026-12-05:
+// every Suede surface links the Studio and its clusters).
+export const SUEDE_STUDIO_LINKS = [
+  { href: 'https://suedeai.app/', label: 'Suede Agent Studio' },
+  { href: 'https://suedeai.app/features#product-sites-find', label: 'Find customers' },
+  { href: 'https://suedeai.app/features#product-sites-answer', label: 'Answer and book' },
+  { href: 'https://suedeai.app/features#product-sites-sell', label: 'Sell and get paid' },
+  { href: 'https://suedeai.app/features#product-sites-grow', label: 'Market and grow' },
+  { href: 'https://courses.suedeai.app/', label: 'Sell guitar lessons online' },
+  { href: 'https://social.suedeai.app/', label: 'Video clipping' },
+] as const;
+
 export function SuedeNetworkFooter() {
   return (
     <section aria-labelledby="built-by-suede" className="mt-8 border-t border-current/10 pt-6">
@@ -68,6 +81,16 @@ export function SuedeNetworkFooter() {
       <p className="mb-2 font-mono text-[11px] uppercase tracking-widest">More from Suede AI</p>
       <ul className="flex flex-wrap gap-x-5 gap-y-2">
         {SUEDE_SIBLING_LINKS.map((link) => (
+          <li key={link.href}>
+            <a href={link.href} className="underline">
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p className="mb-2 mt-3 font-mono text-[11px] uppercase tracking-widest">Suede Agent Studio</p>
+      <ul className="flex flex-wrap gap-x-5 gap-y-2">
+        {SUEDE_STUDIO_LINKS.map((link) => (
           <li key={link.href}>
             <a href={link.href} className="underline">
               {link.label}
