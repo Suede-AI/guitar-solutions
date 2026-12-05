@@ -105,7 +105,7 @@ export default function GuitarServicesPage() {
           If you’re a self-taught guitarist exploring AI for musicians, try asking{' '}
           <a href="https://strumly.suedeai.ai" className="underline">Strumly</a> for a two-minute
           drill for switching from G to C. If a chord sounds sharp even with the open strings in tune,
-          use the Intonation Coach in <a href="https://fretpulse.suedeai.ai" className="underline">FretPulse</a>{' '}
+          use the Intonation Coach in <a href="https://fretpulse.suedeai.ai" className="underline">Suede Guitar Tuner &amp; Studio</a>{' '}
           to check the fretted octave. For a structured path through your first chords and strumming
           patterns, follow <a href="https://guitarhub.org/learn/guitar" className="underline">GuitarHub’s beginner lessons</a>.
         </p>

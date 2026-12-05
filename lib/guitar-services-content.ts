@@ -57,7 +57,7 @@ export const SURFACES: Surface[] = [
     name: 'Suede Guitar Tuner & Studio',
     kind: 'iOS App',
     url: 'https://fretpulse.suedeai.ai',
-    desc: 'Holistic guitar care on iOS: tuner, chords, and instrument health in one app.',
+    desc: 'Tune your guitar, practice with a metronome, and look up chords and scales.',
   },
   {
     name: 'Suede Social',
