@@ -1,3 +1,4 @@
+import { SUEDE_ORG_ALIASES, SUEDE_ORG_NAME } from '@/lib/site-identity';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
@@ -84,13 +85,13 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
     })),
     publisher: {
       "@id": "https://suedeai.ai/#organization",
-      "alternateName": ["Suede Labs AI","Suede Labs","Suede"],
+      alternateName: SUEDE_ORG_ALIASES,
       "parentOrganization": {"@type":"Organization","@id":"https://jcinvestmentgroup.ventures/#organization","name":"JC Investment Group LLC","url":"https://jcinvestmentgroup.ventures/"},
       "address": {"@type":"PostalAddress","streetAddress":"138 Victorian Lane","addressLocality":"Jupiter","addressRegion":"FL","postalCode":"33458","addressCountry":"US"},
       "hasMerchantReturnPolicy": {"@type":"MerchantReturnPolicy","@id":"https://suedeai.ai/terms#money-back-policy","name":"90-day money-back policy","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":90,"returnFees":"https://schema.org/FreeReturn","refundType":"https://schema.org/FullRefund","merchantReturnLink":"https://suedeai.ai/terms#money-back-policy"},
 
       '@type': 'Organization',
-      name: 'Suede AI',
+      name: SUEDE_ORG_NAME,
       url: 'https://suedeai.ai',
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
@@ -167,7 +168,7 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
                   href={relatedAppLink.href}
                   className="text-paper font-semibold hover:text-cyan transition-colors"
                 >
-                  build this chain in Suede Guitar Studio
+                  build this chain in Strumly
                 </a>{' '}
                 — {relatedAppLink.label} at{' '}
                 <a href={relatedAppLink.href} className="text-cyan hover:underline underline-offset-2">
@@ -184,7 +185,7 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
               This guide is one page. <span className="text-paper font-semibold">The Signal Chain</span> workbook
               covers the rest — 111 lessons on tone, gear, and the engineering behind your signal chain.{' '}
               <a
-                href="https://guitar.solutions/THE-SIGNAL-CHAIN-WORKBOOK.html"
+                href="https://strumly.suedeai.ai/book"
                 className="text-cyan hover:underline underline-offset-2"
               >
                 Open the workbook · $19.99
@@ -195,7 +196,7 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
           <div className="mt-12 border-t border-paper-dim/20 pt-8">
             <p className="mono-label text-cyan mb-4">ABOUT THE AUTHOR</p>
             <p className="text-paper-dim text-sm leading-relaxed max-w-2xl mb-4">
-              <span className="text-paper font-semibold">Jason Colapietro</span> (Johnny Suede) is the founder and CEO of Suede AI and the author of <em>The Signal Chain</em>. He built the creator-ownership layer for the AI media era: proof of creation, programmable IP, on-chain royalty routing, and agent-accessible licensing. Patent pending USPTO&nbsp;63/947,120.
+              <span className="text-paper font-semibold">Jason Colapietro</span> (Johnny Suede) is the founder and CEO of Suede and the author of <em>The Signal Chain</em>. He built the creator-ownership layer for the AI media era: proof of creation, programmable IP, on-chain royalty routing, and agent-accessible licensing. Patent pending USPTO&nbsp;63/947,120.
             </p>
             <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-paper-dim">
               <a href="https://guitar.solutions" className="hover:text-cyan transition-colors">The Signal Chain</a>

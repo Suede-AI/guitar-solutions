@@ -1,10 +1,11 @@
+import { PAGE_CREDITS } from '@/lib/site-identity';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { GuitarServicesNav } from '@/components/GuitarServicesNav';
 import { ReferencePageFooter } from '@/components/ReferencePageFooter';
 import { GUITAR_SERVICES_ORIGIN, WORKSHOP_PAGE, canonicalUrl, workshopGuidePath, workshopSectionId } from '@/lib/guitar-services-pages';
 import { keywordsFor } from '@/lib/keywords';
-import { GUITAR_SERVICES_OG_IMAGE, GUITAR_SERVICES_TWITTER_IMAGES } from '@/lib/seo';
+import { GUITAR_SERVICES_CARD_CREDITS, GUITAR_SERVICES_OG_IMAGE, GUITAR_SERVICES_TWITTER_IMAGES } from '@/lib/seo';
 import { WORKSHOP_GUIDES } from '@/lib/workshop-guides';
 import { DownloadWorksheet } from '../DownloadWorksheet';
 import { WorkshopTrail } from '../WorkshopTrail';
@@ -33,6 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: 'article', siteName: 'Guitar Services', images: [GUITAR_SERVICES_OG_IMAGE],
     },
     twitter: {
+      ...GUITAR_SERVICES_CARD_CREDITS,
       card: 'summary_large_image', title: guide.title, description: guide.description,
       images: GUITAR_SERVICES_TWITTER_IMAGES,
     },
@@ -50,6 +52,7 @@ export default async function WorkshopGuidePage({ params }: Props) {
   const schema = {
     '@context': 'https://schema.org', '@type': 'WebPage', '@id': url + '#webpage',
     url, name: guide.title, description: guide.description, inLanguage: 'en',
+    ...PAGE_CREDITS,
     isPartOf: { '@id': canonicalUrl(WORKSHOP_PAGE) + '#webpage' },
     breadcrumb: { '@id': url + '#breadcrumb' },
     citation: guide.sources.map((source) => source.href),

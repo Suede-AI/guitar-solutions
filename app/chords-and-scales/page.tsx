@@ -17,7 +17,7 @@ import {
   chordsInFamily,
 } from '@/lib/chord-scale-library';
 import { keywordsFor } from '@/lib/keywords';
-import { GUITAR_SERVICES_OG_IMAGE, GUITAR_SERVICES_TWITTER_IMAGES } from '@/lib/seo';
+import { GUITAR_SERVICES_CARD_CREDITS, GUITAR_SERVICES_OG_IMAGE, GUITAR_SERVICES_TWITTER_IMAGES } from '@/lib/seo';
 
 const PAGE_URL = canonicalUrl(CHORDS_PAGE);
 
@@ -37,6 +37,7 @@ export const metadata: Metadata = {
     images: [GUITAR_SERVICES_OG_IMAGE],
   },
   twitter: {
+    ...GUITAR_SERVICES_CARD_CREDITS,
     card: 'summary_large_image',
     title: CHORDS_PAGE.title,
     description: CHORDS_PAGE.description,
@@ -67,7 +68,7 @@ export default function ChordsAndScalesPage() {
           <a href={HOME_SECTION.url} className="underline">
             guitarchords.info
           </a>
-          , which Suede AI publishes with no accounts and no paywall. Each row gives the shape, the notes, and the formula,
+          , which Suede publishes with no accounts and no paywall. Each row gives the shape, the notes, and the formula,
           so you can find the chord you need at a glance. Every name links to its full page, with a
           fingering diagram, string-by-string fingering chart, intervals, and related chords.
         </p>

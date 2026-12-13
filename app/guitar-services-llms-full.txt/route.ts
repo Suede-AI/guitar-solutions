@@ -42,7 +42,7 @@ export const runtime = 'edge';
 
 // /llms-full.txt for guitar.services, rewritten here by middleware.ts.
 //
-// The full text of the six pages this host serves, generated from the same
+// An expanded guitar reference generated from the same
 // data modules the pages render (the surface list, the book contents, the
 // guide summaries, the chord and scale index, the practice tools and the
 // FAQ), so the file an answer engine reads cannot drift from the pages.
@@ -57,7 +57,7 @@ function homeSection(): string {
     HOME_PAGE.title,
     canonicalUrl(HOME_PAGE),
     HOME_PAGE.description,
-    `Jason Colapietro, founder of Suede AI, is a self-taught guitarist who wrote the books, built the references, and shipped the tools. guitar.services lists that work in one place, and each entry links straight to the site that hosts it.\n\n${surfaces}`,
+    `Jason Colapietro, founder of Suede, is a self-taught guitarist and the author of The Signal Chain. Guitar Services offers troubleshooting worksheets and links to the books, reference material and practice tools. It does not sell guitar repairs or setup services.\n\n${surfaces}`,
   );
 }
 
@@ -155,7 +155,7 @@ function chordsSection(): string {
     CHORDS_PAGE.title,
     canonicalUrl(CHORDS_PAGE),
     CHORDS_PAGE.description,
-    `An index to the free chord and scale reference at ${GUITARCHORDS_ORIGIN}, which Suede AI publishes with no accounts and no paywall. Shapes read from the low E string to the high E string in standard tuning (EADGBE); x is a muted string and 0 an open one. Scale steps use W for a whole step, H for a half step, and W+H for three semitones.
+    `An index to the free chord and scale reference at ${GUITARCHORDS_ORIGIN}, which Suede publishes with no accounts and no paywall. Shapes read from the low E string to the high E string in standard tuning (EADGBE); x is a muted string and 0 an open one. Scale steps use W for a whole step, H for a half step, and W+H for three semitones.
 
 ${families}
 
@@ -204,25 +204,25 @@ function notesSection(): string {
   const notes = NOTES.map((note) => {
     const page = NOTE_PAGES.find((p) => p.path === notePath(note));
     const url = page ? canonicalUrl(page) : `https://guitar.services${notePath(note)}`;
-    return `### ${note.title}\n\nURL: ${url}\n\nBy Jason Colapietro, Founder and CEO, Suede AI, West Palm Beach, Florida. Published ${note.datePublished}.\n\n${note.description}\n\n${noteMarkdown(note.slug)}`;
+    return `### ${note.title}\n\nURL: ${url}\n\nBy Jason Colapietro, Founder and CEO, Suede, West Palm Beach, Florida. Published ${note.datePublished}. Updated ${note.lastmod}.\n\n${note.description}\n\n${noteMarkdown(note.slug)}`;
   }).join('\n\n');
   return section(
     NOTES_PAGE.title,
     canonicalUrl(NOTES_PAGE),
     NOTES_PAGE.description,
-    `Articles by Jason Colapietro and the Suede AI team in West Palm Beach, Florida. Suede AI's SEO, GEO and web development practice for West Palm Beach, Jupiter and Palm Beach County is at https://suedeai.agency/.\n\n${notes}`,
+    `Articles by Jason Colapietro and the Suede team in West Palm Beach, Florida. Suede Agency works with local businesses on search visibility and web development (https://suedeai.agency/).\n\n${notes}`,
   );
 }
 
 export async function GET() {
-  const body = `# guitar.services: full text
+  const body = `# guitar.services: expanded guitar reference
 
-> Guitar Services is a troubleshooting workshop and guitar reference library from Suede AI. Readers can trace pedalboard problems, check a guitar setup, rehearse with a singer and explore Jason Colapietro’s book The Signal Chain, chord and scale libraries, and practice tools.
+> Guitar Services is a troubleshooting workshop and guitar reference library from Suede. Readers can trace pedalboard problems, check a guitar setup, rehearse with a singer and explore Jason Colapietro’s book The Signal Chain, chord and scale libraries, and practice tools.
 
-This file carries the full text of the pages this host serves. The shorter index is https://guitar.services/llms.txt, and the source and citation guide is https://guitar.services/ai-instructions.
+This file includes workshop steps, source links, book and guide summaries, chord and scale tables, practice tools, notes and FAQs. The shorter index is https://guitar.services/llms.txt, and the source and citation guide is https://guitar.services/ai-instructions.
 
 - Author and builder: Jason Colapietro (https://suedeai.ai/founder)
-- Company: Suede AI (https://suedeai.ai), also known as Suede Labs
+- Company: Suede (https://suedeai.ai)
 - Book listing: ${BOOK_LISTING_URL}
 - Publication history: ${BOOK_LINEAGE}
 - Broader bibliography: ${AUTHOR_BOOKS_CONTEXT} Current book catalog: ${AUTHOR_BOOKS_URL}

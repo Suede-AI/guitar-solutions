@@ -5,7 +5,7 @@ import { FeaturedStack } from '@/components/FeaturedStack';
 export const metadata: Metadata = {
   title: { absolute: 'Guitar Signal Chain Reference | guides.guitar.solutions' },
   description:
-    'Technical guides on guitar signal chains: impedance, gain staging, power supplies and effects topology, by Suede AI.',
+    'Technical guides on guitar signal chains: impedance, gain staging, power supplies and effects topology, by Suede.',
   alternates: {
     canonical: 'https://guides.guitar.solutions',
   },

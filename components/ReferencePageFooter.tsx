@@ -24,11 +24,11 @@ export function ReferencePageFooter({ current }: { current: string }) {
         </a>
         , founder of{' '}
         <a href="https://suedeai.ai" className="underline">
-          Suede AI
+          Suede
         </a>
         .{' '}
         <a href="https://suedeai.ai/contact" className="underline">
-          Contact Suede AI
+          Contact Suede
         </a>{' '}
         with questions about any of it.
       </p>

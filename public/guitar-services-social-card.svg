@@ -25,7 +25,7 @@
   <g transform="translate(68 64)"
      font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace">
     <text x="0" y="0" font-size="23" font-weight="700" letter-spacing="4" fill="#22d3ee">GUITAR.SERVICES</text>
-    <text x="1064" y="0" text-anchor="end" font-size="20" letter-spacing="3" fill="#8ea0b6">SUEDE AI</text>
+    <text x="1064" y="0" text-anchor="end" font-size="20" letter-spacing="3" fill="#8ea0b6">SUEDE</text>
   </g>
 
   <rect x="68" y="126" width="112" height="8" fill="#9f101a"/>
@@ -34,14 +34,14 @@
   <g transform="translate(68 236)"
      font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif"
      font-weight="800" fill="#f5f2eb">
-    <text x="0" y="0" font-size="70" letter-spacing="-1.5">Everything the guitar taught</text>
-    <text x="0" y="82" font-size="70" letter-spacing="-1.5">one builder, in one place.</text>
+    <text x="0" y="0" font-size="70" letter-spacing="-1.5">Guitar setup and</text>
+    <text x="0" y="82" font-size="70" letter-spacing="-1.5">pedalboard troubleshooting</text>
   </g>
 
   <text x="70" y="405"
         font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif"
         font-size="29" fill="#c7d0dc">
-    The Signal Chain, guides, chord libraries, and AI practice tools.
+    Explore The Signal Chain, chord charts and free practice tools.
   </text>
 
   <g transform="translate(68 520)"

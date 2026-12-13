@@ -22,12 +22,18 @@ import { BOOK_LISTING_URL } from '@/lib/signal-chain-book';
 
 export const GUITAR_SERVICES_HOST = 'guitar.services';
 
-// Canonical Suede AI organization node, shared estate-wide. Referenced by
+// Canonical Suede organization node, shared estate-wide. Referenced by
 // @id so every surface points at one organization entity rather than minting a
 // second, differently-named anonymous org.
 export const SUEDE_ORG_ID = 'https://suedeai.ai/#organization';
-export const SUEDE_ORG_NAME = 'Suede AI';
+export const SUEDE_ORG_NAME = 'Suede';
+export const SUEDE_ORG_ALIASES = ['Suede AI', 'Suede Labs AI', 'Suede Labs'] as const;
 export const JASON_PERSON_ID = 'https://suedeai.ai/founder#person';
+
+export const PAGE_CREDITS = {
+  author: { '@id': JASON_PERSON_ID },
+  publisher: { '@id': SUEDE_ORG_ID },
+};
 
 export type SiteChrome = 'none' | 'guides';
 
@@ -48,7 +54,7 @@ export function normalizeHost(host: string | null | undefined): string {
 }
 
 // Guides-site JSON-LD graph. Only emitted on the guides fallback host. The
-// Organization is the canonical "Suede AI" node referenced by @id — there
+// Organization is the canonical Suede node referenced by @id — there
 // is no second org named "Suede Labs".
 const GUIDES_JSON_LD: Record<string, unknown> = {
   '@context': 'https://schema.org',
@@ -64,7 +70,7 @@ const GUIDES_JSON_LD: Record<string, unknown> = {
       inLanguage: 'en-US',
     },
     {
-      "alternateName": ["Suede Labs AI","Suede Labs","Suede"],
+      alternateName: SUEDE_ORG_ALIASES,
       "parentOrganization": {"@type":"Organization","@id":"https://jcinvestmentgroup.ventures/#organization","name":"JC Investment Group LLC","url":"https://jcinvestmentgroup.ventures/"},
       "address": {"@type":"PostalAddress","streetAddress":"138 Victorian Lane","addressLocality":"Jupiter","addressRegion":"FL","postalCode":"33458","addressCountry":"US"},
       "hasMerchantReturnPolicy": {"@type":"MerchantReturnPolicy","@id":"https://suedeai.ai/terms#money-back-policy","name":"90-day money-back policy","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":90,"returnFees":"https://schema.org/FreeReturn","refundType":"https://schema.org/FullRefund","merchantReturnLink":"https://suedeai.ai/terms#money-back-policy"},
@@ -84,7 +90,7 @@ const GUIDES_JSON_LD: Record<string, unknown> = {
       image: {
         '@type': 'ImageObject',
         url: 'https://suedeai.org/assets/img/founder-jason.png',
-        caption: 'Jason Colapietro, Founder of Suede AI',
+        caption: 'Jason Colapietro, Founder of Suede',
       },
       jobTitle: 'Founder',
       worksFor: { '@id': SUEDE_ORG_ID },

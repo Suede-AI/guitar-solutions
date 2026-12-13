@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { headers } from 'next/headers';
 import './globals.css';
 import { SITE_OG_IMAGE, SITE_TWITTER_IMAGES, SITE_URL } from '@/lib/seo';
-import { resolveSiteIdentity } from '@/lib/site-identity';
+import { SUEDE_ORG_NAME, resolveSiteIdentity } from '@/lib/site-identity';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -16,15 +16,15 @@ export const metadata: Metadata = {
     template: '%s | guides.guitar.solutions',
   },
   description:
-    'Engineering-grade reference for guitar signal chains, from pickup output to speaker excursion: topology, impedance, gain staging and gear pairing by Suede AI.',
+    'Engineering-grade reference for guitar signal chains, from pickup output to speaker excursion: topology, impedance, gain staging and gear pairing by Suede.',
   keywords: keywordsFor('default'),
   authors: [{ name: 'Jason Colapietro', url: 'https://suedeai.ai/founder' }],
   creator: 'Jason Colapietro',
-  publisher: 'Suede AI',
+  publisher: SUEDE_ORG_NAME,
   openGraph: {
     title: 'Guitar Signal Chain Reference | guides.guitar.solutions',
     description:
-      'Engineering-grade reference for guitar signal chains, from pickup output to speaker excursion: topology, impedance, gain staging and gear pairing by Suede AI.',
+      'Engineering-grade reference for guitar signal chains, from pickup output to speaker excursion: topology, impedance, gain staging and gear pairing by Suede.',
     url: 'https://guides.guitar.solutions',
     siteName: 'guides.guitar.solutions',
     type: 'website',
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     creator: '@johnnysuede',
     title: 'Guitar Signal Chain Reference | guides.guitar.solutions',
     description:
-      'Engineering-grade reference for guitar signal chains, from pickup output to speaker excursion: topology, impedance, gain staging and gear pairing by Suede AI.',
+      'Engineering-grade reference for guitar signal chains, from pickup output to speaker excursion: topology, impedance, gain staging and gear pairing by Suede.',
     images: SITE_TWITTER_IMAGES,
   },
   robots: {
@@ -106,7 +106,7 @@ function GuidesChrome({ children }: { children: React.ReactNode }) {
                 href="https://suedeai.ai"
                 className="underline underline-offset-2 hover:text-paper transition-colors"
               >
-                Suede AI
+                Suede
               </a>
               {' '}· Jason Colapietro — corrections welcome. Citations are footnoted. Reach the maintainer at{' '}
               <a
@@ -125,7 +125,7 @@ function GuidesChrome({ children }: { children: React.ReactNode }) {
             </p>
           </div>
           <p className="mono-label text-paper-dim">
-            SUEDE/LABS · ENGINEERING REFERENCE · v0
+            SUEDE · ENGINEERING REFERENCE · v0
           </p>
         </div>
       </footer>

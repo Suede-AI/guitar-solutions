@@ -4,7 +4,7 @@ import { ReferencePageFooter } from '@/components/ReferencePageFooter';
 import { GUITAR_SERVICES_ORIGIN, NOTES_PAGE, WEBSITE_ID, canonicalUrl } from '@/lib/guitar-services-pages';
 import { keywordsFor } from '@/lib/keywords';
 import { NOTES, notePath } from '@/lib/notes-index';
-import { GUITAR_SERVICES_OG_IMAGE, GUITAR_SERVICES_TWITTER_IMAGES } from '@/lib/seo';
+import { GUITAR_SERVICES_CARD_CREDITS, GUITAR_SERVICES_OG_IMAGE, GUITAR_SERVICES_TWITTER_IMAGES } from '@/lib/seo';
 import { JASON_PERSON_ID, SUEDE_ORG_ID } from '@/lib/site-identity';
 
 const PAGE_URL = canonicalUrl(NOTES_PAGE);
@@ -25,6 +25,7 @@ export const metadata: Metadata = {
     images: [GUITAR_SERVICES_OG_IMAGE],
   },
   twitter: {
+    ...GUITAR_SERVICES_CARD_CREDITS,
     card: 'summary_large_image',
     title: NOTES_PAGE.title,
     description: NOTES_PAGE.description,
@@ -74,11 +75,9 @@ export default function NotesPage() {
           Guitar and AI search notes from West Palm Beach
         </h1>
         <p className="text-lg leading-relaxed opacity-80">
-          Long-form notes by Jason Colapietro and the Suede AI team: how this reference site is built
-          for answer engines, how to keep a signal chain healthy in South Florida&rsquo;s humidity, a
-          restringing and setup calendar for coastal players in Juno Beach and Tequesta, how to read a
-          signal chain diagram, and what a guitar site can teach a Palm Beach County business about
-          structured data.
+          Jason Colapietro and the Suede team share a maintenance calendar for coastal guitarists,
+          a guide to reading signal chain diagrams and notes on how search engines find the sources
+          behind a guitar reference page.
         </p>
       </header>
 

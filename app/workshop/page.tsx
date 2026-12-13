@@ -1,9 +1,10 @@
+import { PAGE_CREDITS } from '@/lib/site-identity';
 import type { Metadata } from 'next';
 import { GuitarServicesNav } from '@/components/GuitarServicesNav';
 import { ReferencePageFooter } from '@/components/ReferencePageFooter';
 import { GUITAR_SERVICES_ORIGIN, WEBSITE_ID, WORKSHOP_PAGE, canonicalUrl, workshopGuidePath, workshopSectionId } from '@/lib/guitar-services-pages';
 import { keywordsFor } from '@/lib/keywords';
-import { GUITAR_SERVICES_OG_IMAGE, GUITAR_SERVICES_TWITTER_IMAGES } from '@/lib/seo';
+import { GUITAR_SERVICES_CARD_CREDITS, GUITAR_SERVICES_OG_IMAGE, GUITAR_SERVICES_TWITTER_IMAGES } from '@/lib/seo';
 import { WORKSHOP_GUIDES } from '@/lib/workshop-guides';
 import { WorkshopTrail } from './WorkshopTrail';
 import styles from './workshop.module.css';
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
     images: [GUITAR_SERVICES_OG_IMAGE],
   },
   twitter: {
+    ...GUITAR_SERVICES_CARD_CREDITS,
     card: 'summary_large_image',
     title: WORKSHOP_PAGE.title,
     description: WORKSHOP_PAGE.description,
@@ -39,6 +41,7 @@ export default function WorkshopPage() {
   const collection = {
     '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': url + '#webpage',
     name: WORKSHOP_PAGE.title, description: WORKSHOP_PAGE.description, url,
+    ...PAGE_CREDITS,
     isPartOf: { '@id': WEBSITE_ID }, breadcrumb: { '@id': url + '#breadcrumb' },
     mainEntity: {
       '@type': 'ItemList',

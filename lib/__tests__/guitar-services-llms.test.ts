@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { NextRequest } from 'next/server';
 
 import { GET as llmsResponse } from '../../app/guitar-services-llms.txt/route';
+import { GET as fullResponse } from '../../app/guitar-services-llms-full.txt/route';
 import { SURFACES } from '../guitar-services-content';
 import { middleware } from '../../middleware';
 
@@ -50,6 +51,14 @@ describe('guitar.services llms.txt', () => {
     // identity this file asserts.
     expect(body).not.toMatch(/^#\s*Strumly/m);
     expect(body).toMatch(/Do not describe guitar\.services as Strumly/);
+  });
+
+  it.each([llmsResponse, fullResponse])('identifies the current publisher and guitar products', async (serve) => {
+    const text = await (await serve()).text();
+    expect(text).toMatch(/^- Company: Suede \(https:\/\/suedeai\.ai\)/m);
+    expect(text).not.toMatch(/Suede Labs guitar lessons|Suede AI (?:agency|publishes)|\bFretPulse\b/);
+    expect(text).toContain('Suede Guitar Tuner & Studio');
+    expect(text).toContain('Suede Agency');
   });
 
   it('lists every surface the visible page lists', async () => {

@@ -11,6 +11,7 @@
 // listed in the sitemap and llms.txt, and linked from /notes and from every
 // other note, but stay out of the top nav so it does not grow with each note.
 
+import { PAGE_CREDITS } from './site-identity';
 import { NOTES, notePath } from './notes-index';
 import { WORKSHOP_GUIDES, type WorkshopGuide } from './workshop-guides';
 
@@ -36,8 +37,8 @@ export const HOME_PAGE: GuitarServicesPage = {
   navLabel: 'Home',
   title: 'Guitar Setup & Pedalboard Troubleshooting | Guitar Services',
   description:
-    'Troubleshoot your guitar or pedalboard, compare chord shapes, and try free song workshops from The Signal Chain by Jason Colapietro.',
-  lastmod: '2026-12-02',
+    'Trace a silent guitar pedalboard, check fret buzz and intonation, or try four free song workshops from The Signal Chain by Jason Colapietro.',
+  lastmod: '2026-12-13',
   priority: 1.0,
 };
 
@@ -64,7 +65,7 @@ export const WORKSHOP_GUIDE_PAGES: readonly GuitarServicesPage[] = WORKSHOP_GUID
   navLabel: guide.title,
   title: guide.title,
   description: guide.description,
-  lastmod: WORKSHOP_PAGE.lastmod,
+  lastmod: guide.lastmod ?? WORKSHOP_PAGE.lastmod,
   priority: 0.8,
 }));
 
@@ -74,7 +75,7 @@ export const ABOUT_PAGE: GuitarServicesPage = {
   title: "About Guitar Services | Workshop and Guitar Library",
   description:
     "How the Guitar Services workshop and reference library work, where to find original guides, and which tools you can use for free.",
-  lastmod: '2026-12-02',
+  lastmod: '2026-12-13',
   priority: 0.6,
 };
 
@@ -93,8 +94,8 @@ export const GUIDES_PAGE: GuitarServicesPage = {
   navLabel: 'Signal chain guides',
   title: 'Guitar Signal Chain Guides: Eight References, Summarized',
   description:
-    'Eight guitar signal chain guides, summarized: topology, impedance, cable capacitance, true bypass, pedal order, gain staging, effects loops, and power.',
-  lastmod: '2026-12-02',
+    'Plan the order of your guitar effects, set gain levels and trace noise with eight signal chain guides on cables, buffers, power and amp loops.',
+  lastmod: '2026-12-13',
   priority: 0.8,
 };
 
@@ -113,8 +114,8 @@ export const TOOLS_PAGE: GuitarServicesPage = {
   navLabel: 'Practice tools',
   title: 'AI Guitar Practice Tools: Coach, Tuners, Trainers, Lessons',
   description:
-    'Guitar practice tools from Suede AI: the Strumly AI coach and its browser toolkit, Suede Guitar Tuner & Studio, GuitarHub lessons and Suede Sing for voice.',
-  lastmod: '2026-12-02',
+    'Practice chord changes with Strumly, check intonation with Suede Guitar Tuner & Studio, or work on singing and strumming with GuitarHub and Suede Sing.',
+  lastmod: '2026-12-13',
   priority: 0.8,
 };
 
@@ -123,8 +124,8 @@ export const NOTES_PAGE: GuitarServicesPage = {
   navLabel: 'Notes',
   title: 'Guitar and AI Search Notes from West Palm Beach, Florida',
   description:
-    'Notes from Jason Colapietro and Suede AI in West Palm Beach: coastal guitar care, signal chain diagrams, AI-citable reference sites and local schema.',
-  lastmod: '2026-11-15',
+    'Learn to care for a guitar in coastal Florida, read a signal chain diagram and see how Jason Colapietro and Suede document their sources.',
+  lastmod: '2026-12-13',
   priority: 0.7,
 };
 
@@ -185,8 +186,8 @@ export function sitemapLoc(page: GuitarServicesPage): string {
 export const STATIC_PAGES: readonly { path: string; title: string; lastmod: string; priority: number }[] = [
   {
     path: '/ai-instructions',
-    title: 'AI Instructions | Guitar Services',
-    lastmod: '2026-12-02',
+    title: 'Guitar Services Sources and Citation Guide for AI',
+    lastmod: '2026-12-13',
     priority: 0.3,
   },
 ];
@@ -210,6 +211,7 @@ export function referencePageSchema(
         '@type': 'WebPage',
         '@id': `${url}#webpage`,
         url,
+        ...PAGE_CREDITS,
         name: page.title,
         description: page.description,
         isPartOf: { '@id': WEBSITE_ID },

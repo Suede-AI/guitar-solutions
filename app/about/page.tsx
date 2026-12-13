@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { keywordsFor } from '@/lib/keywords';
-import { GUITAR_SERVICES_OG_IMAGE, GUITAR_SERVICES_TWITTER_IMAGES } from '@/lib/seo';
+import { GUITAR_SERVICES_CARD_CREDITS, GUITAR_SERVICES_OG_IMAGE, GUITAR_SERVICES_TWITTER_IMAGES } from '@/lib/seo';
 import { FAQ, aboutSchema } from '@/lib/about-content';
 import { AUTHOR_BOOKS_CONTEXT, AUTHOR_BOOKS_URL } from '@/lib/guitar-catalog';
 import {
@@ -30,6 +30,7 @@ export const metadata: Metadata = {
     images: [GUITAR_SERVICES_OG_IMAGE],
   },
   twitter: {
+    ...GUITAR_SERVICES_CARD_CREDITS,
     card: 'summary_large_image',
     title: ABOUT_PAGE.title,
     description: ABOUT_PAGE.description,
@@ -70,8 +71,8 @@ export default function AboutPage() {
             <a href="/" className="underline">
               home page
             </a>{' '}
-            lists every surface: The Signal Chain, its publication history, the guide library,
-            the chord and scale references, Strumly, and the iOS app. Each entry links straight to that surface.
+            links to The Signal Chain, the guide library, chord and scale references, Strumly
+            and Suede Guitar Tuner &amp; Studio for the web and iPhone.
             Workshop pages include their own checks, observation worksheets and sources.
           </p>
           <p>

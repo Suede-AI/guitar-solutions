@@ -2,6 +2,8 @@ import { REHEARSAL_GUIDES } from './rehearsal-guides';
 
 export interface WorkshopGuide {
   slug: string;
+  /** Date of the most recent editorial revision, if later than publication. */
+  lastmod?: string;
   title: string;
   description: string;
   keywords: string[];
@@ -18,9 +20,10 @@ export interface WorkshopGuide {
 export const WORKSHOP_GUIDES: WorkshopGuide[] = [
   {
     slug: 'silent-pedalboard',
+    lastmod: '2026-12-13',
     keywords: ['silent pedalboard', 'pedalboard has no sound', 'guitar signal chain troubleshooting'],
-    title: 'How to find the break in a silent pedalboard',
-    description: 'Trace a silent guitar rig from a working amp input to the first pedal or patch cable that stops the sound.',
+    title: 'Why your guitar pedalboard has no sound',
+    description: 'Test your guitar and amp first, then reconnect the pedals one at a time to find the cable, power supply or pedal that cuts the signal.',
     section: 'Pedalboards',
     question: 'Why is there no sound through my pedalboard?',
     kit: 'Your guitar and amp, two instrument leads, a spare patch cable and the power supply specified for each pedal.',
@@ -54,9 +57,10 @@ export const WORKSHOP_GUIDES: WorkshopGuide[] = [
   },
   {
     slug: 'pedal-volume-drop',
+    lastmod: '2026-12-13',
     keywords: ['guitar pedal volume drop', 'pedal gain staging', 'effect level vs bypass'],
-    title: 'Why the guitar gets quieter when a pedal turns on',
-    description: 'Compare bypass and effect levels, then test the pedal alone and in a stack to find where the volume drops.',
+    title: 'Why your guitar volume drops when you turn on a pedal',
+    description: 'Compare bypass and effect levels with the same guitar part. Test the pedal alone and with other guitar effects to find the volume drop.',
     section: 'Pedalboards',
     question: 'Why does this pedal cut my volume?',
     kit: 'A clean amp channel, two working instrument cables and the usual pedal supply. A looper ahead of the pedal makes comparisons easier.',
@@ -86,8 +90,9 @@ export const WORKSHOP_GUIDES: WorkshopGuide[] = [
   },
   {
     slug: 'noisy-pedalboard',
+    lastmod: '2026-12-13',
     keywords: ['pedalboard hum', 'pedalboard power supply noise', 'guitar signal chain noise'],
-    title: 'Trace hum, hiss or whine on a pedalboard',
+    title: 'How to trace hum, hiss or whine on a guitar pedalboard',
     description: 'Compare the guitar and amp on their own, then isolate a noisy pedal, a shared power connection or interference in the room.',
     section: 'Pedalboards',
     question: 'Where is the hum or whine coming from?',
@@ -155,6 +160,7 @@ export const WORKSHOP_GUIDES: WorkshopGuide[] = [
   },
   {
     slug: 'fretted-notes-sharp',
+    lastmod: '2026-12-13',
     keywords: ['guitar setup intonation', 'guitar intonation', '12th fret sharp'],
     title: 'Guitar intonation check: why fretted notes sound sharp',
     description: 'Use a tuner to compare the open string, 12th-fret harmonic and fretted octave, then check whether the error is confined to the first few frets.',
@@ -184,12 +190,13 @@ export const WORKSHOP_GUIDES: WorkshopGuide[] = [
       { label: 'Taylor acoustic setup workshop with John LeVan', href: 'https://blog.taylorguitars.com/acoustic-guitar-setup-workshop-with-john-levan' },
     ],
     nextSteps: [
-      { label: 'Compare readings with FretPulse’s Intonation Coach', href: 'https://fretpulse.suedeai.ai', reason: 'Open Intonation Coach and repeat the open-string and fretted-octave comparison. Bring your per-string results to a guitar setup service if the sharpness repeats with stable tuning.' },
+      { label: 'Compare readings with Intonation Coach in Suede Guitar Tuner & Studio', href: 'https://fretpulse.suedeai.ai', reason: 'Open Intonation Coach and repeat the open-string and fretted-octave comparison. Bring your per-string results to a guitar setup service if the sharpness repeats with stable tuning.' },
     ],
     related: ['fret-buzz-by-location', 'pedal-volume-drop'],
   },
   {
     slug: 'fret-buzz-by-location',
+    lastmod: '2026-12-13',
     keywords: ['guitar action', 'fret buzz', 'guitar string height'],
     title: 'Check guitar action and map fret buzz by string',
     description: 'Measure guitar action and map fret buzz by string, fret and picking strength. Bring the measurements to a setup or repair appointment.',
@@ -224,7 +231,7 @@ export const WORKSHOP_GUIDES: WorkshopGuide[] = [
       { label: 'Taylor on isolating string buzz', href: 'https://www.taylorguitars.com/support/repair/fixing-string-buzz' },
     ],
     nextSteps: [
-      { label: 'Log a setup baseline in FretPulse', href: 'https://fretpulse.suedeai.ai', reason: 'Choose Setup Baseline to record the action and relief you measured. Keep the same measurement method so the next reading is comparable.' },
+      { label: 'Log a setup baseline in Suede Guitar Tuner & Studio', href: 'https://fretpulse.suedeai.ai', reason: 'Choose Setup Baseline to record the action and relief you measured. Keep the same measurement method so the next reading is comparable.' },
     ],
     related: ['fretted-notes-sharp', 'noisy-pedalboard'],
   },

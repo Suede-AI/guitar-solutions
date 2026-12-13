@@ -33,7 +33,7 @@ const PUBLISHED: Record<string, string> = {
 
 /**
  * The second batch: each note is 900 to 1300 words, names its towns, and links
- * two real articles on sibling Suede AI sites.
+ * two real articles on sibling Suede sites.
  */
 const SECOND_BATCH: Record<string, { towns: RegExp[]; siblings: string[] }> = {
   'coastal-guitar-restringing-and-setup-calendar': {
@@ -116,7 +116,7 @@ describe('notes copy', () => {
     expect(words).toBeLessThanOrEqual(1300);
     expect(text.match(/Jason Colapietro/g)?.length ?? 0).toBeGreaterThanOrEqual(5);
     expect(text.match(/\bSuede\b(?! AI| Labs| labs)/g)?.length ?? 0).toBeGreaterThanOrEqual(3);
-    expect(text).toMatch(/Suede Labs/);
+    expect(text).not.toMatch(/Suede AI (?:team|agency|is|ranks)|founder of Suede AI/);
     expect(text).toMatch(/West Palm Beach/);
     expect(text).toMatch(/Jupiter/);
   });
@@ -149,7 +149,7 @@ describe('notes copy', () => {
 
 describe('Clutch ranking', () => {
   const CLAIM =
-    'Suede AI ranks among Clutch’s Top 30 AI Consultants in Florida and Top 50 AI Consultants nationwide (November 2026).';
+    'Suede ranked among Clutch’s Top 30 AI Consultants in Florida and Top 50 AI Consultants nationwide (November 2026).';
 
   it.each(NOTES.map((n) => [n.slug]))('%s states the Clutch ranking apart from The Manifest', (slug) => {
     const text = notePlainText(slug);
@@ -161,7 +161,7 @@ describe('Clutch ranking', () => {
     expect(md).toContain('[Top 50 AI Consultants nationwide](https://clutch.co/us/consulting/ai)');
   });
 
-  it('appears in the Built by Suede AI block and llms.txt', async () => {
+  it('appears in the Built by Suede block and llms.txt', async () => {
     const html = await renderNote(NOTES[0].slug);
     expect(html).toContain('https://clutch.co/profile/suede-ai-seo');
     expect(html).toContain('Top 30 AI Consultants in Florida');
@@ -193,12 +193,25 @@ describe('notes pages', () => {
       expect(href).not.toMatch(BLOCKED);
       expect(href).not.toMatch(/[?&]utm_/);
     }
-    expect(html).toContain('Built by Suede AI in West Palm Beach, Florida');
+    expect(html).toContain('Built by Suede in West Palm Beach, Florida');
   });
 
   it('the index links every note', () => {
     const links = hrefs(renderToStaticMarkup(NotesIndex()));
     for (const note of NOTES) expect(links).toContain(notePath(note));
+  });
+});
+
+describe('links and citations in published notes', () => {
+  it('links to the active agency audit in the article and the expanded reference', async () => {
+    const html = await renderNote('structured-data-lessons-for-local-businesses');
+    const full = await llmsFullResponse().then((r) => r.text());
+    for (const copy of [html, full]) {
+      expect(copy).toContain('https://suedeai.agency/audit');
+      expect(copy).not.toContain('https://optimize.suedeai.ai');
+      expect(copy).toContain('https://suedeai.ai/seo/evidence#google-web-guide');
+      expect(copy).toContain('Suede Labs AI');
+    }
   });
 });
 
@@ -241,7 +254,10 @@ describe('notes routing and machine files', () => {
       expect(llms).toContain(`(${canonicalUrl(page)})`);
     }
     for (const page of NOTE_PAGES) {
-      expect(xml).toContain('<lastmod>2026-11-15T00:00:00.000Z</lastmod>');
+      const note = NOTES.find((n) => notePath(n) === page.path)!;
+      const entry = xml.split('</url>').find((item) => item.includes(`<loc>${canonicalUrl(page)}</loc>`));
+      expect(entry).toContain(`<lastmod>${note.lastmod}T00:00:00.000Z</lastmod>`);
+      expect(full).toContain(`Updated ${note.lastmod}`);
       expect(full).toContain(`URL: ${canonicalUrl(page)}`);
     }
   });

@@ -1,5 +1,5 @@
-// Maps each signal-chain guide slug to the matching Suede Guitar Studio app
-// tool (guitar.solutions, the strumly app). Signal-chain-topology guides map
+// Maps each signal-chain guide slug to the matching Strumly app
+// tool. Signal-chain-topology guides map
 // to /rig (the board builder + stats card that links back here — see T17 in
 // strumly's .planning/PLAN.md and components/rig/stats-card.tsx); guides
 // about a single physical measurement without a chain-building angle map to
@@ -12,7 +12,7 @@ export interface RelatedAppLink {
   label: string;
 }
 
-export const APP_BASE_URL = "https://guitar.solutions";
+export const APP_BASE_URL = "https://strumly.suedeai.ai";
 
 const RIG_LINK: RelatedAppLink = {
   href: `${APP_BASE_URL}/rig`,
