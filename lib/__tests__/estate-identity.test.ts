@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   GUITAR_SERVICES_HOST,
+  JASON_PERSON_ID,
   SUEDE_ORG_ID,
   SUEDE_ORG_NAME,
   resolveSiteIdentity,
@@ -89,6 +90,32 @@ const servedAbout = [
 ];
 
 describe('claim 1 — guitar.services never asserts another host as its own identity', () => {
+  it('credits Jason as the site creator without listing the site as a personal profile', () => {
+    const site = servedHome.find((node) => node['@type'] === 'WebSite');
+    const person = servedHome.find((node) => node['@type'] === 'Person');
+    expect(site).toMatchObject({
+      '@id': 'https://guitar.services/#website',
+      creator: { '@id': JASON_PERSON_ID },
+      publisher: { '@id': SUEDE_ORG_ID },
+    });
+    expect(servedHome.find((node) => node['@type'] === 'WebPage')).toMatchObject({
+      isPartOf: { '@id': site?.['@id'] },
+      author: { '@id': JASON_PERSON_ID },
+      about: { '@id': JASON_PERSON_ID },
+    });
+    expect(person).toMatchObject({
+      '@id': JASON_PERSON_ID,
+      url: 'https://suedeai.ai/founder',
+      sameAs: expect.arrayContaining([
+        'https://github.com/JasonColapietro',
+        'https://apps.apple.com/us/developer/jason-colapietro/id1895958699',
+        'https://x.com/johnnysuede',
+      ]),
+    });
+    const profiles = Array.isArray(person?.sameAs) ? person.sameAs : [];
+    expect(profiles.map(originOf)).not.toContain(originOf(site?.url));
+  });
+
   it('the shared layout adds no global identity/chrome on the live host', () => {
     const identity = resolveSiteIdentity(GUITAR_SERVICES_HOST);
     expect(identity.jsonLd).toBeNull();
