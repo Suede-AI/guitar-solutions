@@ -62,7 +62,8 @@
   text-wrap: balance;
 }
 
-.hubHero h1 { max-width: 14ch; }
+/* Allow the grid to shrink even when readers enlarge the heading. */
+.hubHero h1 { max-width: 14ch; overflow-wrap: anywhere; }
 .guideHero h1 { max-width: 21ch; }
 .hubHero > div > p,
 .guideHero > p {
@@ -260,6 +261,11 @@
   .guideList a { padding-left: 0; }
   .kit { padding-bottom: 1rem; border-bottom: 1px solid var(--bench-line); }
   .steps > li { padding-left: 2.45rem; }
+}
+
+/* Keep “troubleshooting” on one line between the narrowest phone gutters. */
+@media (max-width: 359px) {
+  .hubHero h1 { font-size: 2.25rem; }
 }
 
 @media print {

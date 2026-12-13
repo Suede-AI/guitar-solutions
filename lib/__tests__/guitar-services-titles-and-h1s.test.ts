@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { createElement, type ComponentType } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
@@ -49,6 +50,20 @@ function h1s(html: string): string[] {
 }
 
 describe('guitar.services titles and h1s', () => {
+  it('fits the workshop heading inside the mobile gutters and permits wrapping at larger text sizes', () => {
+    const css = readFileSync('app/workshop/workshop.module.css', 'utf8');
+    // At 320px the two 24px gutters leave 272px. In Geist, “troubleshooting”
+    // measures 304.5px at the regular 2.7rem heading size.
+    const narrow = css.match(/@media\s*\(max-width:\s*(\d+)px\)\s*\{\s*\.hubHero h1\s*\{([^}]*)}/);
+    const size = narrow?.[2].match(/font-size:\s*([\d.]+)rem/);
+    const sizeRem = Number(size?.[1] ?? 2.7);
+    expect(sizeRem * 304.5 / 2.7).toBeLessThanOrEqual(272);
+    expect(sizeRem).toBeGreaterThanOrEqual(2);
+    expect(Number(narrow?.[1])).toBeGreaterThanOrEqual(320);
+    expect(Number(narrow?.[1])).toBeLessThan(360);
+    expect(css).toMatch(/\.hubHero h1\s*\{[^}]*overflow-wrap:\s*anywhere/);
+  });
+
   it.each(GUITAR_SERVICES_PAGES.map((p) => [p.path, p]))('%s keeps title and description in SERP limits', (_p, page) => {
     expect(page.title.length).toBeLessThanOrEqual(60);
     expect(page.description.length).toBeLessThanOrEqual(155);
