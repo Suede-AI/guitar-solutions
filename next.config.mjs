@@ -24,6 +24,9 @@ const guitarServicesHost = {
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   pageExtensions: ['ts', 'tsx', 'mdx'],
+  // Host routing makes the guides dynamic, but their metadata is local.
+  // Keep it in the head for readers that never run the hydration script.
+  htmlLimitedBots: /.*/,
   experimental: {
     mdxRs: false,
   },

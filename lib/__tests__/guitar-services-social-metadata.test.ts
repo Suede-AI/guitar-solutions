@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { generateMetadata as workshopMetadata } from '../../app/workshop/[slug]/page';
 import { generateMetadata as noteMetadata } from '../../app/notes/[slug]/page';
 import { describe, expect, it } from 'vitest';
+import nextConfig from '../../next.config.mjs';
 import {
   GUITAR_SERVICES_OG_IMAGE,
   GUITAR_SERVICES_TWITTER_IMAGES,
@@ -20,6 +21,14 @@ const METADATA_PAGES = [
 ] as const;
 
 describe('guitar.services social metadata', () => {
+  it.each([
+    'Mozilla/5.0', 'Googlebot', 'Bingbot', 'Twitterbot', 'LinkedInBot',
+    'OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'Claude-SearchBot',
+    'Claude-User', 'ClaudeBot', 'PerplexityBot', 'Perplexity-User', 'CCBot',
+  ])('keeps metadata in the initial head for %s', (reader) => {
+    expect(nextConfig.htmlLimitedBots?.test(reader)).toBe(true);
+  });
+
   it('defines one absolute 1200 by 630 card', () => {
     expect(GUITAR_SERVICES_OG_IMAGE).toMatchObject({
       url: 'https://guitar.services/guitar-services-social-card.webp',
