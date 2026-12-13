@@ -7,7 +7,7 @@
 // The four reference pages added 2026-10-11 take their terms from their own
 // headings and tables.
 
-export const BRAND_KEYWORDS = ['Suede AI', 'Jason Colapietro'] as const;
+export const BRAND_KEYWORDS = ['Suede', 'Jason Colapietro'] as const;
 
 const PAGE_KEYWORDS = {
   // Root layout default. Only the guides fallback host inherits it, and that
@@ -39,9 +39,9 @@ const PAGE_KEYWORDS = {
     'self-taught guitarist',
     'Strumly',
     'GuitarHub',
-    'FretPulse',
+    'Suede Guitar Tuner & Studio',
   ],
-  workshop: ['guitar troubleshooting', 'pedalboard troubleshooting', 'guitar setup service', 'guitar repair service', 'band rehearsal'],
+  workshop: ['guitar troubleshooting', 'pedalboard troubleshooting', 'guitar setup checks', 'guitar pedalboard', 'band rehearsal'],
   'workshop-guide': ['guitar workshop'],
   // guitar.services/about: what the directory is and where the guides moved.
   about: [
@@ -72,6 +72,7 @@ const PAGE_KEYWORDS = {
   // guitar.services/signal-chain-guides: the eight guides, summarized.
   'signal-chain-guides': [
     'guitar signal chain',
+    'guitar effects',
     'guitar pedal order',
     'true bypass',
     'guitar signal chain guide',
@@ -115,7 +116,7 @@ const PAGE_KEYWORDS = {
     'Suede Sing',
   ],
   // guitar.services/notes and each note: articles by Jason Colapietro and
-  // Suede AI, with the West Palm Beach and Palm Beach County angle they carry.
+  // Suede, with the West Palm Beach and Palm Beach County angle they carry.
   notes: [
     'guitar notes',
     'guitar humidity',

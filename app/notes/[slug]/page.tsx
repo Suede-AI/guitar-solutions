@@ -8,7 +8,7 @@ import { keywordsFor } from '@/lib/keywords';
 import { NOTE_BODIES } from '@/lib/notes-content';
 import { NOTES, findNote, notePath } from '@/lib/notes-index';
 import { noteSchema, notePage as pageFor } from '@/lib/notes-schema';
-import { GUITAR_SERVICES_OG_IMAGE, GUITAR_SERVICES_TWITTER_IMAGES } from '@/lib/seo';
+import { GUITAR_SERVICES_CARD_CREDITS, GUITAR_SERVICES_OG_IMAGE, GUITAR_SERVICES_TWITTER_IMAGES } from '@/lib/seo';
 
 export const dynamicParams = false;
 
@@ -42,6 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [GUITAR_SERVICES_OG_IMAGE],
     },
     twitter: {
+      ...GUITAR_SERVICES_CARD_CREDITS,
       card: 'summary_large_image',
       title: note.title,
       description: note.description,
@@ -67,7 +68,8 @@ export default async function NotePage({ params }: Props) {
             <a href={NOTES_PAGE.path} className="underline">
               Notes
             </a>{' '}
-            · <time dateTime={note.datePublished}>{note.datePublished}</time> · West Palm Beach, Florida
+            · Published <time dateTime={note.datePublished}>{note.datePublished}</time>
+            {' '}· Updated <time dateTime={note.lastmod}>{note.lastmod}</time> · West Palm Beach, Florida
           </p>
           <h1 className="mb-5 text-4xl font-bold leading-tight md:text-5xl">{note.h1}</h1>
           <p className="text-lg leading-relaxed opacity-80">{note.description}</p>
@@ -81,7 +83,7 @@ export default async function NotePage({ params }: Props) {
             <a href="https://suedeai.ai/founder" className="underline">
               Jason Colapietro
             </a>
-            , Founder and CEO, Suede AI, West Palm Beach, Florida
+            , Founder and CEO, Suede, West Palm Beach, Florida
           </p>
           <p className="leading-relaxed opacity-80">
             Engineer, self-taught guitarist and author of The Signal Chain. More at{' '}
@@ -90,7 +92,7 @@ export default async function NotePage({ params }: Props) {
             </a>{' '}
             and the{' '}
             <a href="https://suedeai.ai/seo/evidence" className="underline">
-              Suede AI evidence page
+              Suede SEO evidence page
             </a>
             .
           </p>

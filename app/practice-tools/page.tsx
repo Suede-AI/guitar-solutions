@@ -12,7 +12,7 @@ import {
 } from '@/lib/guitar-services-pages';
 import { keywordsFor } from '@/lib/keywords';
 import { PRACTICE_PATHS, PRODUCTS, STRUMLY_TOOL_GROUPS } from '@/lib/practice-tools';
-import { GUITAR_SERVICES_OG_IMAGE, GUITAR_SERVICES_TWITTER_IMAGES } from '@/lib/seo';
+import { GUITAR_SERVICES_CARD_CREDITS, GUITAR_SERVICES_OG_IMAGE, GUITAR_SERVICES_TWITTER_IMAGES } from '@/lib/seo';
 
 const PAGE_URL = canonicalUrl(TOOLS_PAGE);
 
@@ -32,6 +32,7 @@ export const metadata: Metadata = {
     images: [GUITAR_SERVICES_OG_IMAGE],
   },
   twitter: {
+    ...GUITAR_SERVICES_CARD_CREDITS,
     card: 'summary_large_image',
     title: TOOLS_PAGE.title,
     description: TOOLS_PAGE.description,

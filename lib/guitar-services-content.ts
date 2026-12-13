@@ -1,4 +1,4 @@
-import { JASON_PERSON_ID, SUEDE_ORG_ID, SUEDE_ORG_NAME } from '@/lib/site-identity';
+import { JASON_PERSON_ID, PAGE_CREDITS, SUEDE_ORG_ALIASES, SUEDE_ORG_ID, SUEDE_ORG_NAME } from '@/lib/site-identity';
 import { BOOK_LINEAGE } from '@/lib/guitar-catalog';
 import { HOME_PAGE } from '@/lib/guitar-services-pages';
 import { BOOK_CATALOG_URL, BOOK_LISTING_URL } from '@/lib/signal-chain-book';
@@ -33,7 +33,7 @@ export const SURFACES: Surface[] = [
     kind: 'Reference',
     // guides.guitar.solutions 308s here; link the destination directly.
     url: 'https://strumly.suedeai.ai/guides',
-    desc: 'Engineering-grade reference for guitar signal chains: impedance, gain staging, power, and effects topology.',
+    desc: 'Plan the order of your guitar effects and check how cables, buffers, gain and power supplies affect your sound.',
   },
   {
     name: 'Guitar Chords',
@@ -45,30 +45,30 @@ export const SURFACES: Surface[] = [
     name: 'GuitarHub',
     kind: 'Lessons',
     url: 'https://guitarhub.org',
-    desc: 'The Suede Labs guitar lessons site: a step-by-step curriculum from the first foundations, a practice method, and free browser tools.',
+    desc: 'Build a free practice plan, record your first session and compare it with day 30. GuitarHub also offers a paid course with 105 lessons.',
   },
   {
     name: 'Strumly',
     kind: 'AI Coach',
     url: 'https://strumly.suedeai.ai',
-    desc: 'A conversational guitar coach with a free toolkit: tuner, metronome, chord and scale libraries, ear training, plus a pay-per-call music API for agents.',
+    desc: 'Try a chord change with the AI coach, then use the free tuner, metronome and ear trainer to work on it at your own pace.',
   },
   {
     name: 'Suede Guitar Tuner & Studio',
     kind: 'iOS App',
     url: 'https://fretpulse.suedeai.ai',
-    desc: 'Tune your guitar, practice with a metronome, and look up chords and scales.',
+    desc: 'Tune on the web or iPhone, compare an open string with its fretted octave and keep a record of your setup.',
   },
   {
     name: 'Suede Social',
     kind: 'Community',
     url: 'https://suede.social',
-    desc: 'A network for musicians: clips, rig profiles with real tone data, practice threads, and uploads that can register as IP assets.',
+    desc: 'Compare pedalboards and amps with other guitarists, read gear reviews and ask for feedback on your own rig.',
   },
 ];
 
 // One WebSite, one WebPage, one Person, one Organization. The Organization is the canonical
-// "Suede AI" node (SUEDE_ORG_ID), so this page never asserts a second org
+// Suede node (SUEDE_ORG_ID), so this page never asserts a second org
 // name or a foreign WebSite @id.
 export const guitarServicesSchema = {
   '@context': 'https://schema.org',
@@ -89,6 +89,7 @@ export const guitarServicesSchema = {
       '@type': 'WebPage',
       '@id': 'https://guitar.services/#webpage',
       url: 'https://guitar.services',
+      ...PAGE_CREDITS,
       name: HOME_PAGE.title,
       description: HOME_PAGE.description,
       isPartOf: { '@id': 'https://guitar.services/#website' },
@@ -109,7 +110,7 @@ export const guitarServicesSchema = {
       '@type': 'Organization',
       '@id': SUEDE_ORG_ID,
       name: SUEDE_ORG_NAME,
-      alternateName: ['Suede Labs AI', 'Suede Labs', 'Suede'],
+      alternateName: SUEDE_ORG_ALIASES,
       parentOrganization: {
         '@type': 'Organization',
         '@id': 'https://jcinvestmentgroup.ventures/#organization',

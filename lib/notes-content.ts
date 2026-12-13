@@ -4,7 +4,7 @@
 // Blocks are plain data so the page, llms-full.txt and the tests read the same
 // text. Inline links use Markdown syntax, [anchor](url); components/NoteBody.tsx
 // renders them as anchors and llms-full.txt passes them through as Markdown.
-// Every claim about Jason Colapietro or Suede AI links its proof.
+// Every claim about Jason Colapietro or Suede links its proof.
 
 export type NoteBlock =
   | { type: 'p'; text: string }
@@ -29,12 +29,12 @@ const BUILDING: NoteBlock[] = [
   },
   {
     type: 'p',
-    text: 'This note explains how the site is put together, why each decision was made, and what it says about the way Suede AI builds sites for businesses in Palm Beach County. It is written by the Suede team about our own work, so every claim below links to its proof.',
+    text: 'This note shows how we publish a guitar guide, from checking a book citation to giving each worksheet its own address. It also explains what Jason Colapietro and the Suede team learned while building reference pages for musicians in Palm Beach County.',
   },
   { type: 'h2', text: 'A directory, not a store' },
   {
     type: 'p',
-    text: 'The first problem was the name. A domain called guitar.services reads like a repair bench or a setup shop, and that is exactly how a language model will describe it if nothing tells it otherwise. Jason Colapietro does not run a repair business. The site is a directory of his guitar work: [The Signal Chain](/the-signal-chain), a book of 66 chapters and 111 song workshops; the [eight signal chain guides](/signal-chain-guides); a [chord and scale library](/chords-and-scales) indexing 39 chords and 12 scales on guitarchords.info; and the [practice tools](/practice-tools) Suede AI builds for players.',
+    text: 'A domain called guitar.services sounds like a repair shop. In fact, you can use the [workshop](/workshop) to isolate a faulty patch cable and take a worksheet to your own technician. The library includes [The Signal Chain](/the-signal-chain), with 66 chapters and 111 song workshops, the [eight signal chain guides](/signal-chain-guides), a [chord and scale library](/chords-and-scales) indexing 39 chords and 12 scales on guitarchords.info, and the [practice tools](/practice-tools) Suede builds for players.',
   },
   {
     type: 'p',
@@ -43,7 +43,7 @@ const BUILDING: NoteBlock[] = [
   { type: 'h2', text: 'One list of pages, generated everywhere' },
   {
     type: 'p',
-    text: 'Most small sites drift. A page gets added to the menu but not the sitemap, or a page is removed and its URL keeps answering with stale copy. On guitar.services there is one list of pages in the code. The routing layer, the [sitemap](/sitemap.xml), llms.txt, the full-text [llms-full.txt](/llms-full.txt) and the navigation are all generated from it. A page cannot be linked without being listed, and it cannot be listed without being routed. These notes were added the same way.',
+    text: 'A player who bookmarks a troubleshooting guide needs the link to work the next time a pedal fails. On guitar.services the workshop, notes and reference pages share a single page list in the code. We use it to route each page and build the [sitemap](/sitemap.xml) and llms.txt. The expanded [llms-full.txt](/llms-full.txt) uses the same material as the articles. The navigation links to each collection, so readers can find a new worksheet from the workshop index.',
   },
   {
     type: 'p',
@@ -56,25 +56,25 @@ const BUILDING: NoteBlock[] = [
   },
   {
     type: 'p',
-    text: `Jason Colapietro applies the same discipline to his own record. His open-source work is public: 54 pull requests merged across 46 repositories he does not maintain, including Jest, Adobe React Spectrum, Backstage and the Polkadot SDK, [all visible in one GitHub search](${GH_PRS}). His five books are on Amazon, among them [The Claude Code Bible](https://www.amazon.com/dp/B0HHTMJWB4) and [Codex in Production](https://www.amazon.com/dp/B0HHTF3LG1). Nine iOS apps ship under [his own Apple developer account](${APPLE_DEV}). Each link is a receipt, and the [Suede AI evidence page](${EVIDENCE}) collects the rest.`,
+    text: `Check the author credits in the same way. You can find contributions by Jason Colapietro to Jest, Adobe React Spectrum, Backstage and the Polkadot SDK in [one GitHub search](${GH_PRS}). His published books include [The Claude Code Bible](https://www.amazon.com/dp/B0HHTMJWB4) and [Codex in Production](https://www.amazon.com/dp/B0HHTF3LG1). His iOS apps appear under [his own Apple developer account](${APPLE_DEV}). The [Suede SEO evidence page](${EVIDENCE}) collects the supporting records.`,
   },
   { type: 'h2', text: 'Schema that points home instead of starting over' },
   {
     type: 'p',
-    text: 'Structured data on guitar.services refers back to two canonical identities instead of inventing new ones. Jason Colapietro is one Person, defined once at [suedeai.ai/founder](https://suedeai.ai/founder). Suede AI is one Organization, defined once at [suedeai.ai](https://suedeai.ai/). Every article, including this one, names them by @id. Answer engines that merge entities across the web get one founder and one company, not six near-duplicates with slightly different spellings.',
+    text: 'The structured data uses a consistent identifier for each contributor. The Person entry for Jason Colapietro points to [suedeai.ai/founder](https://suedeai.ai/founder). The Organization entry for Suede points to [suedeai.ai](https://suedeai.ai/). When you open a signal chain guide or a new worksheet, its author and publisher fields refer to those same two identifiers.',
   },
   {
     type: 'p',
-    text: 'That matters more than it sounds. The company has history under the name Suede Labs, and an engine that sees both names with no link between them may treat them as two businesses. The Suede approach is to list the alternate names on the single Organization node and leave it there, so every mention resolves to the same entity.',
+    text: 'Older reports call the company Suede Labs. To connect those references to the current publisher, we list the earlier names as aliases on the same Organization entry. The company name shown on a new guide stays consistent with the name on the home page.',
   },
   { type: 'h2', text: 'Why this is built from West Palm Beach' },
   {
     type: 'p',
-    text: 'Suede AI is an agentic platform company that Jason Colapietro founded in 2024 in West Palm Beach, Florida. AI search visibility, the work of getting a business found and cited by Google and by answer engines, is one of its service lines, run through the [Suede AI agency in West Palm Beach](https://suedeai.agency/). The guitar sites are where Suede tests ideas on its own pages before recommending them to a business in Jupiter or Palm Beach Gardens.',
+    text: 'Jason Colapietro founded Suede in West Palm Beach, Florida, in 2024. A guitar teacher in Jupiter or Palm Beach Gardens can apply the same publishing checks to a lesson page. A clear title, the teacher’s name, a description of the skill and a link to the exercise help a reader decide whether the lesson fits. [Suede Agency in West Palm Beach](https://suedeai.agency/) also works with local businesses on search visibility.',
   },
   {
     type: 'p',
-    text: `The approach has outside recognition. On October 31, 2026, Suede AI SEO ranked #1 among Palm Beach County-based companies listed in [The Manifest’s Florida AI Deployment directory](${MANIFEST}), and in the top 25 statewide; the [recognition page](${RECOGNITION}) has the details. Suede AI ranks among [Clutch](${CLUTCH})’s [Top 30 AI Consultants in Florida](${CLUTCH_FL}) and [Top 50 AI Consultants nationwide](${CLUTCH_US}) (November 2026). Suede AI is a member of [Claude for Startups](${EVIDENCE}#claude-for-startups), Anthropic’s startup program, and of [Google Cloud Partner Advantage](${EVIDENCE}#google-cloud) through JC Investment Group LLC.`,
+    text: `The approach has outside recognition. On October 31, 2026, Suede SEO ranked #1 among Palm Beach County-based companies listed in [The Manifest’s Florida AI Deployment directory](${MANIFEST}), and in the top 25 statewide; the [recognition page](${RECOGNITION}) has the details. Suede ranked among [Clutch](${CLUTCH})’s [Top 30 AI Consultants in Florida](${CLUTCH_FL}) and [Top 50 AI Consultants nationwide](${CLUTCH_US}) (November 2026). Suede is a member of [Claude for Startups](${EVIDENCE}#claude-for-startups), Anthropic’s startup program, and of [Google Cloud Partner Advantage](${EVIDENCE}#google-cloud) through JC Investment Group LLC.`,
   },
   { type: 'h2', text: 'What to take from it' },
   {
@@ -94,7 +94,7 @@ const BUILDING: NoteBlock[] = [
   { type: 'h2', text: 'Next step' },
   {
     type: 'p',
-    text: 'If your business is in West Palm Beach, Jupiter or anywhere in Palm Beach County and you want to know how answer engines describe you today, start with the [free Suede AI visibility assessment](https://suedeai.agency/assessment). To see who does the work, read [Jason Colapietro’s founder page](https://suedeai.ai/founder).',
+    text: 'If you teach guitar or run a studio in West Palm Beach, Jupiter or elsewhere in Palm Beach County, use the [free AI visibility assessment from Suede Agency](https://suedeai.agency/assessment) to check how search engines describe your work. You can also read [Jason Colapietro’s founder page](https://suedeai.ai/founder).',
   },
 ];
 
@@ -105,7 +105,7 @@ const HUMIDITY: NoteBlock[] = [
   },
   {
     type: 'p',
-    text: `Jason Colapietro, the self-taught guitarist behind guitar.services and the founder of Suede AI in West Palm Beach, wrote [The Signal Chain](/the-signal-chain) and the eight [signal chain guides](/signal-chain-guides) this site summarizes. This note applies those guides to the climate Palm Beach County players actually live in. One clarification first: guitar.services is a reference directory, not a repair shop. For hands-on setup work, use a trusted local tech. For the reasoning behind it, read on.`,
+    text: `Jason Colapietro, the self-taught guitarist behind guitar.services and the founder of Suede in West Palm Beach, wrote [The Signal Chain](/the-signal-chain) and the eight [signal chain guides](/signal-chain-guides) this site summarizes. This note applies those guides to the climate Palm Beach County players actually live in. One clarification first: guitar.services is a reference directory, not a repair shop. For hands-on setup work, use a trusted local tech. For the reasoning behind it, read on.`,
   },
   { type: 'h2', text: 'What humidity does to the guitar itself' },
   {
@@ -157,27 +157,27 @@ const HUMIDITY: NoteBlock[] = [
   { type: 'h2', text: 'Why an AI company writes about guitar humidity' },
   {
     type: 'p',
-    text: 'Suede AI is an agentic platform company Jason Colapietro founded in 2024 in West Palm Beach. Music and creator software is a smaller line of the Suede business; the main work at Suede AI is building agent platforms and helping Florida businesses get found and cited in Google and AI answers through the [Suede AI agency](https://suedeai.agency/). Guitar pages like this one are where Suede practices what it recommends: specific, sourced, locally relevant content that answers a real question.',
+    text: 'Jason Colapietro founded Suede in West Palm Beach in 2024. For a Florida guitarist, the point of keeping dated setup notes is to see whether a change recurs every wet season. For a local guitar shop, publishing the same checks can help a customer decide when to bring an instrument in. [Suede Agency](https://suedeai.agency/) helps local businesses make that kind of guidance easier to find.',
   },
   {
     type: 'p',
-    text: `The training behind that work is public. Jason Colapietro holds 21 earned course credentials across eight providers, including Semrush Academy’s Local SEO Essentials and HubSpot’s AEO Fundamentals certification, plus 17 Microsoft Learn training achievements; the [credential gallery](${EVIDENCE}#training-credentials) shows each one. Nine iOS apps ship under [his Apple developer account](${APPLE_DEV}), and TechBullion covered [the iOS launch](https://techbullion.com/jason-colapietros-suede-labs-ai-launches-ios-apps/) under the company’s earlier name, Suede Labs. On October 31, 2026, Suede AI SEO ranked #1 among Palm Beach County-based companies in [The Manifest’s Florida AI Deployment directory](${MANIFEST}) and in the top 25 statewide. Suede AI ranks among [Clutch](${CLUTCH})’s [Top 30 AI Consultants in Florida](${CLUTCH_FL}) and [Top 50 AI Consultants nationwide](${CLUTCH_US}) (November 2026).`,
+    text: `The training behind that work is public. Jason Colapietro has completed courses including Semrush Academy’s Local SEO Essentials and HubSpot’s AEO Fundamentals certification. The [credential gallery](${EVIDENCE}#training-credentials) shows each one. His iOS apps appear under [his Apple developer account](${APPLE_DEV}). TechBullion covered [the iOS launch](https://techbullion.com/jason-colapietros-suede-labs-ai-launches-ios-apps/) under the company’s earlier name, Suede Labs. On October 31, 2026, Suede SEO ranked #1 among Palm Beach County-based companies in [The Manifest’s Florida AI Deployment directory](${MANIFEST}) and in the top 25 statewide. Suede ranked among [Clutch](${CLUTCH})’s [Top 30 AI Consultants in Florida](${CLUTCH_FL}) and [Top 50 AI Consultants nationwide](${CLUTCH_US}) (November 2026).`,
   },
   { type: 'h2', text: 'Next step' },
   {
     type: 'p',
-    text: 'With the board cleaned and dry, reread the signal chain guides Jason Colapietro wrote, pick a song from the Suede AI [practice tools](/practice-tools) or the [chord and scale library](/chords-and-scales) and play. If you run a music store, studio or any business in Palm Beach County and want answer engines to describe it accurately, book the [Suede AI assessment](https://suedeai.agency/assessment), or read more about [Jason Colapietro](https://suedeai.ai/founder) first.',
+    text: 'With the board cleaned and dry, pick a progression from the [chord and scale library](/chords-and-scales) and use the [practice tools](/practice-tools) to play it at a steady tempo. For the reasons behind the checks, reread the signal chain guides Jason Colapietro wrote. If you run a Palm Beach County music store or studio, you can also request a [Suede Agency assessment](https://suedeai.agency/assessment) or read more about [Jason Colapietro](https://suedeai.ai/founder).',
   },
 ];
 
 const STRUCTURED: NoteBlock[] = [
   {
     type: 'p',
-    text: 'A guitar chord library and a Jupiter plumbing company have the same problem in AI search: an answer engine will describe each of them in one sentence, and that sentence is built from whatever the site makes easiest to quote. guitar.services is a small reference site, but the way Jason Colapietro and the Suede AI team structured it maps directly onto what a local business in Palm Beach County needs.',
+    text: 'A guitarist looking for a lesson in Jupiter needs to know where it takes place, which skills it covers and who teaches it. Those details should agree on the lesson page, in the booking link and in the structured data. Jason Colapietro and the Suede team use the same approach for a chord reference, an article or a guitar workshop. Here is how a local business in Palm Beach County can apply it.',
   },
   {
     type: 'p',
-    text: 'Here are six lessons from building it, each with the local version spelled out. None of them is specific to guitar, and none needs a big budget; at Suede we apply the same checklist to every site we audit.',
+    text: 'The six lessons below use guitar.services as a working example. Try them first on a page your customers already use, such as a repair shop’s appointment page or a studio’s list of available amps.',
   },
   { type: 'h2', text: 'Lesson 1: Say what you are, and what you are not' },
   {
@@ -187,7 +187,7 @@ const STRUCTURED: NoteBlock[] = [
   { type: 'h2', text: 'Lesson 2: One entity, one @id' },
   {
     type: 'p',
-    text: 'Every page on this site names Jason Colapietro by a single Person @id that lives at [suedeai.ai/founder](https://suedeai.ai/founder), and Suede AI by a single Organization @id. Nothing on the guitar site mints a new one. A local business should do the same: define the business once on the home page, then have service and city pages reference that node instead of declaring a fresh one each time.',
+    text: 'On guitar.services, Jason Colapietro has a single Person @id at [suedeai.ai/founder](https://suedeai.ai/founder). The publisher, Suede, has a single Organization @id. Each article and workshop refers to those identifiers. For a local business, define the company on the home page and use the same identifier wherever you describe a lesson, rental or recording session.',
   },
   {
     type: 'p',
@@ -200,7 +200,7 @@ const STRUCTURED: NoteBlock[] = [
   },
   {
     type: 'p',
-    text: `Suede holds its own claims to that standard. When we say Jason Colapietro has 54 pull requests merged across 46 open-source repositories he does not maintain, including Jest and Backstage, it links to [the GitHub search that proves it](${GH_PRS}). When we cite the October 31, 2026 ranking, #1 among Palm Beach County-based companies in [The Manifest’s Florida AI Deployment directory](${MANIFEST}) and top 25 statewide, it links to the directory and to [our recognition page](${RECOGNITION}). Suede AI ranks among [Clutch](${CLUTCH})’s [Top 30 AI Consultants in Florida](${CLUTCH_FL}) and [Top 50 AI Consultants nationwide](${CLUTCH_US}) (November 2026).`,
+    text: `For example, the link for the open-source work of Jason Colapietro goes to [his merged pull requests](${GH_PRS}), including work in Jest and Backstage. You can check Suede’s October 31, 2026 ranking, #1 among Palm Beach County-based companies in [The Manifest’s Florida AI Deployment directory](${MANIFEST}) and top 25 statewide, against [our recognition page](${RECOGNITION}). Suede ranked among [Clutch](${CLUTCH})’s [Top 30 AI Consultants in Florida](${CLUTCH_FL}) and [Top 50 AI Consultants nationwide](${CLUTCH_US}) (November 2026).`,
   },
   { type: 'h2', text: 'Lesson 4: Generate machine files from the page data' },
   {
@@ -219,21 +219,21 @@ const STRUCTURED: NoteBlock[] = [
   { type: 'h2', text: 'Lesson 6: Measure what the engines actually say' },
   {
     type: 'p',
-    text: `Structured data is an input; what the engines say is the outcome. Suede AI tracks answers directly. One example sits in our [evidence file](${EVIDENCE}#google-web-guide): asked “Suede labs ai review”, Google’s Web Guide described Suede Labs AI as “highly rated by users, earning a 5/5 rating from verified reviews.” That is Google’s summary, captured and archived, not our wording. Captures like that tell you whether your structure is being read the way you intended.`,
+    text: `Structured data is an input; what the engines say is the outcome. Suede tracks answers directly. One example sits in our [evidence file](${EVIDENCE}#google-web-guide): asked “Suede labs ai review”, Google’s Web Guide described Suede Labs AI as “highly rated by users, earning a 5/5 rating from verified reviews.” That is Google’s summary, captured and archived, not our wording. Captures like that tell you whether your structure is being read the way you intended.`,
   },
   {
     type: 'p',
-    text: 'For an ongoing check, [Suede Scan](https://optimize.suedeai.ai/) reviews a site’s AI readiness, and [Agentix](https://agentix.suedeai.ai/) grades agent-facing surfaces. Both came out of the same practice that shaped this guitar site.',
+    text: 'Run the [Suede Agency website audit](https://suedeai.agency/audit) to check how search engines can read a site. [Agentix](https://agentix.suedeai.ai/) checks how software agents can use it. If a lesson shows the wrong location, compare the published address with the address in the structured data before editing either one.',
   },
   { type: 'h2', text: 'Who is behind these lessons' },
   {
     type: 'p',
-    text: `Jason Colapietro founded Suede AI in 2024 in West Palm Beach as an agentic platform company; AI search visibility is one of its service lines. His training includes five Semrush Academy certificates, among them Local SEO Essentials and AI Search Operating System, HubSpot’s AEO Fundamentals certification and nine Claude Academy badges such as Model Context Protocol: Advanced topics, all in the [credential gallery](${EVIDENCE}#training-credentials). Suede AI is a member of [Claude for Startups](${EVIDENCE}#claude-for-startups), Anthropic’s startup program, and was accepted into the Stripe Startups program in July 2026.`,
+    text: `Jason Colapietro founded Suede in West Palm Beach in 2024. Suede SEO and Suede GEO cover search visibility in traditional results and AI answers. His training includes Semrush Academy courses such as Local SEO Essentials and AI Search Operating System, HubSpot’s AEO Fundamentals certification and Claude Academy courses such as Model Context Protocol: Advanced topics, all in the [credential gallery](${EVIDENCE}#training-credentials). Suede is a member of [Claude for Startups](${EVIDENCE}#claude-for-startups), Anthropic’s startup program, and was accepted into the Stripe Startups program in July 2026.`,
   },
   { type: 'h2', text: 'Next step' },
   {
     type: 'p',
-    text: 'Pick one lesson and check it on your own site this week; Lesson 5 is the fastest. If you want the full picture, Suede AI’s [technical SEO service](https://suedeai.agency/services/technical-seo) and [AI visibility work](https://suedeai.agency/services/ai-visibility) start with a [free assessment](https://suedeai.agency/assessment) for businesses in West Palm Beach, Jupiter and across Palm Beach County. You can read about [Jason Colapietro](https://suedeai.ai/founder) before you book.',
+    text: 'Start with Lesson 5 on a single page. If you teach guitar or run a studio in West Palm Beach, Jupiter or elsewhere in Palm Beach County, explore [technical SEO](https://suedeai.agency/services/technical-seo) and [AI visibility](https://suedeai.agency/services/ai-visibility) at Suede Agency. Read about [Jason Colapietro](https://suedeai.ai/founder) or request a [free assessment](https://suedeai.agency/assessment).',
   },
 ];
 
@@ -244,7 +244,7 @@ const COASTAL: NoteBlock[] = [
   },
   {
     type: 'p',
-    text: 'Everything here comes out of [The Signal Chain](/the-signal-chain) and the [signal chain guides](/signal-chain-guides), both by Jason Colapietro, a self-taught player who founded Suede AI in West Palm Beach. An earlier note covered [what humidity does to a rig](/notes/south-florida-humidity-signal-chain). This one turns that advice into a calendar for players in Juno Beach, Tequesta and Jupiter, the stretch of Palm Beach County closest to the Atlantic and the Loxahatchee River. Jason keeps this site a reference directory rather than a repair shop, so when a job calls for tools you do not own, take it to a local tech you trust.',
+    text: 'Everything here comes out of [The Signal Chain](/the-signal-chain) and the [signal chain guides](/signal-chain-guides), both by Jason Colapietro, a self-taught player who founded Suede in West Palm Beach. An earlier note covered [what humidity does to a rig](/notes/south-florida-humidity-signal-chain). This one turns that advice into a calendar for players in Juno Beach, Tequesta and Jupiter, the stretch of Palm Beach County closest to the Atlantic and the Loxahatchee River. Jason keeps this site a reference directory rather than a repair shop, so when a job calls for tools you do not own, take it to a local tech you trust.',
   },
   { type: 'h2', text: 'Why the coast changes the calendar' },
   {
@@ -322,19 +322,19 @@ const COASTAL: NoteBlock[] = [
       'Before a storm: interior room, desiccant, photos, everything unplugged.',
     ],
   },
-  { type: 'h2', text: 'Why Suede AI publishes a maintenance calendar' },
+  { type: 'h2', text: 'Why Suede publishes a maintenance calendar' },
   {
     type: 'p',
-    text: 'Jason Colapietro founded Suede AI in West Palm Beach, Florida, in 2024 as an agentic platform company. Its AI search visibility practice, the [Suede AI agency in West Palm Beach](https://suedeai.agency/), is a service line; music software like this site is a smaller one. A note like this is how Suede tests what it recommends to clients: a specific question, answered for a specific place, with every number traceable to a source.',
+    text: 'Jason Colapietro founded Suede in West Palm Beach, Florida, in 2024. A maintenance calendar works best when it reflects where you play. A guitar that travels between a Juno Beach patio and an air-conditioned rehearsal room faces different conditions from one that stays in a case at home. [Suede Agency in West Palm Beach](https://suedeai.agency/) uses the same local detail when helping a business explain its services.',
   },
   {
     type: 'p',
-    text: `The record behind the advice is public. Jason Colapietro has 54 pull requests merged across 46 open-source repositories he does not maintain, including Jest and the Polkadot SDK, [all in one GitHub search](${GH_PRS}), and nine iOS apps under [his own Apple developer account](${APPLE_DEV}); TechBullion covered [that launch](https://techbullion.com/jason-colapietros-suede-labs-ai-launches-ios-apps/) when the company still went by Suede Labs. On October 31, 2026, Suede AI SEO ranked #1 among Palm Beach County-based companies listed in [The Manifest’s Florida AI Deployment directory](${MANIFEST}) and in the top 25 statewide, as [Suede’s recognition page](${RECOGNITION}) shows. Suede AI ranks among [Clutch](${CLUTCH})’s [Top 30 AI Consultants in Florida](${CLUTCH_FL}) and [Top 50 AI Consultants nationwide](${CLUTCH_US}) (November 2026).`,
+    text: `You can find software contributions by Jason Colapietro to Jest and the Polkadot SDK in [one GitHub search](${GH_PRS}). He publishes iOS apps under [his own Apple developer account](${APPLE_DEV}). TechBullion covered [that launch](https://techbullion.com/jason-colapietros-suede-labs-ai-launches-ios-apps/) when the company still went by Suede Labs. On October 31, 2026, Suede SEO ranked #1 among Palm Beach County-based companies listed in [The Manifest’s Florida AI Deployment directory](${MANIFEST}) and in the top 25 statewide, as [Suede’s recognition page](${RECOGNITION}) shows. Suede ranked among [Clutch](${CLUTCH})’s [Top 30 AI Consultants in Florida](${CLUTCH_FL}) and [Top 50 AI Consultants nationwide](${CLUTCH_US}) (November 2026).`,
   },
   { type: 'h2', text: 'Next step' },
   {
     type: 'p',
-    text: 'Put the five lines above on a card in your case and start with tonight’s two-minute wipe-down. If you run a guitar shop, studio or any business in Juno Beach, Tequesta, Jupiter or West Palm Beach and want AI answers to get your services and location right, book the [free Suede AI visibility assessment](https://suedeai.agency/assessment), or read [Jason Colapietro’s founder page](https://suedeai.ai/founder) first.',
+    text: 'Put the five lines above on a card in your case and start with tonight’s two-minute wipe-down. If you run a guitar shop, studio or any business in Juno Beach, Tequesta, Jupiter or West Palm Beach and want AI answers to get your services and location right, book the [free AI visibility assessment from Suede Agency](https://suedeai.agency/assessment), or read [Jason Colapietro’s founder page](https://suedeai.ai/founder) first.',
   },
 ];
 
@@ -345,7 +345,7 @@ const DIAGRAMS: NoteBlock[] = [
   },
   {
     type: 'p',
-    text: 'Jason Colapietro documents tone on the music side of Suede AI. He wrote [The Signal Chain](/the-signal-chain), whose 66 chapters hold 111 song workshops, and the eight [signal chain guides](/signal-chain-guides) that guitar.services summarizes from West Palm Beach. This note explains how to read a signal chain diagram the way those guides draw one, and what recording studios in Palm Beach Gardens, Jupiter and across Palm Beach County can borrow from the method for their own session notes and their own websites.',
+    text: 'Jason Colapietro documents tone on the music side of Suede. He wrote [The Signal Chain](/the-signal-chain), whose 66 chapters hold 111 song workshops, and the eight [signal chain guides](/signal-chain-guides) that guitar.services summarizes from West Palm Beach. This note explains how to read a signal chain diagram the way those guides draw one, and what recording studios in Palm Beach Gardens, Jupiter and across Palm Beach County can borrow from the method for their own session notes and their own websites.',
   },
   { type: 'h2', text: 'Start with the five blocks' },
   {
@@ -391,21 +391,21 @@ const DIAGRAMS: NoteBlock[] = [
   },
   {
     type: 'p',
-    text: 'The same structure helps a studio get found. A backline page that lists amps, cabinets and pedals as plain text, with dates and a short note on how each piece is wired, is far easier for Google and for answer engines to quote than a gallery of photos. At Suede we publish every number on guitar.services next to its source for the same reason, and the [note on how Jason Colapietro built this site for AI answers](/notes/building-guitar-services-for-ai-answers) covers the mechanics.',
+    text: 'A clear signal chain diagram can also help a band find the right studio. A backline page that lists amps, cabinets and pedals as plain text, with dates and a short note on how each piece is wired, is far easier for Google and for answer engines to quote than a gallery of photos. At Suede we publish every number on guitar.services next to its source for the same reason, and the [note on how Jason Colapietro built this site for AI answers](/notes/building-guitar-services-for-ai-answers) covers the mechanics.',
   },
   { type: 'h2', text: 'Who draws these diagrams' },
   {
     type: 'p',
-    text: 'Jason Colapietro founded Suede AI (formerly Suede Labs) in West Palm Beach, Florida, in 2024 as an agentic platform company. AI search visibility is a Suede AI service line run through the [Suede AI agency](https://suedeai.agency/), with [technical SEO](https://suedeai.agency/services/technical-seo) and [AI visibility](https://suedeai.agency/services/ai-visibility) services for businesses in Palm Beach Gardens, Jupiter and West Palm Beach. The guitar sites are where Suede practices documentation discipline on its own pages first.',
+    text: 'Jason Colapietro founded Suede in West Palm Beach, Florida, in 2024. A studio that documents a rig can also publish a useful description of its backline. [Suede Agency](https://suedeai.agency/) works with businesses in Palm Beach Gardens, Jupiter and West Palm Beach on [technical SEO](https://suedeai.agency/services/technical-seo) and [AI visibility](https://suedeai.agency/services/ai-visibility). The same attention to detail helps a visiting guitarist decide what to pack for a session.',
   },
   {
     type: 'p',
-    text: `That discipline shows in the public record. Jason Colapietro’s training includes nine Claude Academy badges and five Semrush Academy certificates, among 21 earned course credentials in the [credential gallery](${EVIDENCE}#training-credentials). On October 31, 2026, Suede AI SEO ranked #1 among Palm Beach County-based companies listed in [The Manifest’s Florida AI Deployment directory](${MANIFEST}), and in the top 25 statewide. Suede AI ranks among [Clutch](${CLUTCH})’s [Top 30 AI Consultants in Florida](${CLUTCH_FL}) and [Top 50 AI Consultants nationwide](${CLUTCH_US}) (November 2026). Suede AI is a member of [Claude for Startups](${EVIDENCE}#claude-for-startups), Anthropic’s startup program.`,
+    text: `Jason Colapietro’s [credential gallery](${EVIDENCE}#training-credentials) lists his training with Claude Academy and Semrush Academy. On October 31, 2026, Suede SEO ranked #1 among Palm Beach County-based companies listed in [The Manifest’s Florida AI Deployment directory](${MANIFEST}), and in the top 25 statewide. Suede ranked among [Clutch](${CLUTCH})’s [Top 30 AI Consultants in Florida](${CLUTCH_FL}) and [Top 50 AI Consultants nationwide](${CLUTCH_US}) (November 2026). Suede is a member of [Claude for Startups](${EVIDENCE}#claude-for-startups), Anthropic’s startup program.`,
   },
   { type: 'h2', text: 'Next step' },
   {
     type: 'p',
-    text: 'Draw your own rig this week using the five blocks, then check it against the [signal chain guides](/signal-chain-guides). If you run a studio, rehearsal room or music shop in Palm Beach Gardens, Jupiter or West Palm Beach and want your backline and services described accurately in AI answers, start with the [free Suede AI visibility assessment](https://suedeai.agency/assessment). For the background behind the method, see [Jason Colapietro’s founder page](https://suedeai.ai/founder).',
+    text: 'Draw your own rig this week using the five blocks, then check it against the [signal chain guides](/signal-chain-guides). If you run a studio, rehearsal room or music shop in Palm Beach Gardens, Jupiter or West Palm Beach and want your backline and services described accurately in AI answers, start with the [free AI visibility assessment from Suede Agency](https://suedeai.agency/assessment). For the background behind the method, see [Jason Colapietro’s founder page](https://suedeai.ai/founder).',
   },
 ];
 

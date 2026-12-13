@@ -1,9 +1,7 @@
 // The practice tools listed on /practice-tools.
 //
-// Every URL was fetched on 2026-10-11 and returned 200 with index/follow (or
-// no robots meta) and a self-referencing canonical. `title` is the page's
-// live <title> without the site-name suffix and `description` is its live
-// meta description; `does` is a plain summary of what the page itself shows.
+// Rechecked the guitar apps and their public descriptions on 2026-12-13.
+// Keep free drills separate from paid courses and subscriptions.
 // Strumly's /coach route was left out: it redirects to app.suedeai.ai, which
 // is noindex.
 
@@ -22,11 +20,11 @@ export const PRODUCTS: readonly PracticeTool[] = [
   {
     name: 'Strumly',
     url: 'https://strumly.suedeai.ai',
-    title: 'Strumly: AI Guitar Coach That Remembers Your Last Session',
+    title: 'Free AI Guitar Coach, Tuner & Chord Tools',
     description:
-      'AI guitar coach by Suede AI: real-time chord feedback, practice drills, and ear training. Free in early access; Pro $19.99/month for full practice history.',
+      'Free guitar app by Suede: tuner, metronome, capo calculator, chords and an AI coach that remembers your last session. Pro is $19.99/month.',
     does:
-      'Strumly listens while you play, scores every chord change in real time, and opens the next session with one specific drill picked from the last one. Audio stays on your device. Its browser toolkit, listed below, is free while Strumly is in early access, and the tuner stays free.',
+      'Practice a chord change and use the feedback to pick your next drill. During early access, the browser toolkit and three coaching sessions a month are free. Pro keeps your full practice history.',
   },
   {
     name: 'Suede Guitar Tuner & Studio',
@@ -42,9 +40,9 @@ export const PRODUCTS: readonly PracticeTool[] = [
     url: 'https://guitarhub.org',
     title: 'Guitar Lessons & Practice Tools',
     description:
-      'Explore guitar lessons with lifetime access, plus free practice routines and advanced drills. GuitarHub by Suede AI keeps web progress in your browser.',
+      'Explore guitar lessons with lifetime access, plus free practice routines and advanced drills. GuitarHub by Suede keeps web progress in your browser.',
     does:
-      'GuitarHub builds a free 30-day practice plan around one goal, with a recording on day 1 and day 30 to compare. It has seven free browser tools, 15 free field guides, 105 guided lessons in seven stages, and an Advanced Lab of 23 scored drills.',
+      'Record a take on day 1 and repeat it on day 30 to compare your progress. The plan, seven browser tools and Advanced Lab drills are free. The 105-lesson course requires paid access.',
   },
   {
     name: 'guitar.solutions',

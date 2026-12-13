@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { keywordsFor } from '@/lib/keywords';
-import { GUITAR_SERVICES_OG_IMAGE, GUITAR_SERVICES_TWITTER_IMAGES } from '@/lib/seo';
+import { GUITAR_SERVICES_CARD_CREDITS, GUITAR_SERVICES_OG_IMAGE, GUITAR_SERVICES_TWITTER_IMAGES } from '@/lib/seo';
 import { SURFACES, guitarServicesSchema } from '@/lib/guitar-services-content';
 import { BOOK_PAGE, HOME_PAGE, REFERENCE_PAGES, WORKSHOP_PAGE, workshopGuidePath } from '@/lib/guitar-services-pages';
 import { WORKSHOP_GUIDES } from '@/lib/workshop-guides';
@@ -24,6 +24,7 @@ export const metadata: Metadata = {
     images: [GUITAR_SERVICES_OG_IMAGE],
   },
   twitter: {
+    ...GUITAR_SERVICES_CARD_CREDITS,
     card: 'summary_large_image',
     title: HOME_PAGE.title,
     description: HOME_PAGE.description,
@@ -49,8 +50,8 @@ export default function GuitarServicesPage() {
             Guitar setup &amp; pedalboard troubleshooting
           </h1>
           <p className="max-w-md leading-relaxed text-paper-mute">
-            A silent board, a buzzing fret, a chord that plays sharp. Start with what you hear
-            and work through the checks before changing your rig.
+            No sound from your guitar pedalboard? A fret that buzzes or a chord that plays sharp?
+            Start with the symptom and check one part of your rig at a time.
           </p>
           <a href={WORKSHOP_PAGE.path} className="inline-flex bg-paper px-5 py-3 text-sm font-bold text-ink-0 hover:underline">
             Find a troubleshooting guide <span aria-hidden="true" className="ml-3">→</span>
@@ -102,7 +103,7 @@ export default function GuitarServicesPage() {
       <section aria-labelledby="directory-heading" className="mt-12 sm:mt-16">
         <h2 id="directory-heading" className="mb-5 text-3xl font-bold tracking-tight">Books, lessons and tools</h2>
         <p className="mb-6 max-w-2xl leading-relaxed text-paper-mute">
-          If you’re a self-taught guitarist exploring AI for musicians, try asking{' '}
+          For a chord change that slows you down, ask{' '}
           <a href="https://strumly.suedeai.ai" className="underline">Strumly</a> for a two-minute
           drill for switching from G to C. If a chord sounds sharp even with the open strings in tune,
           use the Intonation Coach in <a href="https://fretpulse.suedeai.ai" className="underline">Suede Guitar Tuner &amp; Studio</a>{' '}
@@ -127,7 +128,7 @@ export default function GuitarServicesPage() {
           </a>
           . The company is{' '}
           <a href="https://suedeai.ai" className="underline">
-            Suede AI
+            Suede
           </a>
           . The code ships in public at{' '}
           <a href="https://github.com/JasonColapietro" className="underline">

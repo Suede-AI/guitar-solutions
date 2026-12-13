@@ -1,5 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { generateMetadata as workshopMetadata } from '../../app/workshop/[slug]/page';
+import { generateMetadata as noteMetadata } from '../../app/notes/[slug]/page';
 import { describe, expect, it } from 'vitest';
 import {
   GUITAR_SERVICES_OG_IMAGE,
@@ -35,6 +37,14 @@ describe('guitar.services social metadata', () => {
     expect(source).toContain('images: [GUITAR_SERVICES_OG_IMAGE]');
     expect(source).toContain("card: 'summary_large_image'");
     expect(source).toContain('images: GUITAR_SERVICES_TWITTER_IMAGES');
+  });
+
+  it('links individual notes and workshop cards to the publisher and author', async () => {
+    const note = await noteMetadata({ params: Promise.resolve({ slug: 'reading-a-signal-chain-diagram' }) });
+    const guide = await workshopMetadata({ params: Promise.resolve({ slug: 'silent-pedalboard' }) });
+    for (const metadata of [note, guide]) {
+      expect(metadata.twitter).toMatchObject({ site: '@AISUEDE', creator: '@johnnysuede' });
+    }
   });
 
   it('lets the public card bypass the guitar.services 404 rewrite', () => {

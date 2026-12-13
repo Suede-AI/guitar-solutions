@@ -34,7 +34,7 @@ export default function OpenGraphImage() {
           }}
         >
           <span>guides.guitar.solutions</span>
-          <span>Suede AI</span>
+          <span>Suede</span>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
           <div

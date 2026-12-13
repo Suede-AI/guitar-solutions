@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og';
 
 export const runtime = 'edge';
-export const alt = 'Guitar books, guides and practice tools by Jason Colapietro';
+export const alt = 'Guitar Services by Suede. Guitar setup, pedalboard troubleshooting and practice guides.';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -34,7 +34,7 @@ export default function OpenGraphImage() {
           }}
         >
           <span>guitar.services</span>
-          <span>Suede AI</span>
+          <span>Suede</span>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
           <div
@@ -53,7 +53,7 @@ export default function OpenGraphImage() {
               letterSpacing: 0,
             }}
           >
-            Everything the guitar taught one builder, in one place.
+            Guitar setup and pedalboard troubleshooting
           </div>
           <div
             style={{
@@ -63,7 +63,7 @@ export default function OpenGraphImage() {
               maxWidth: 940,
             }}
           >
-            The Signal Chain, guides, chord libraries, and AI practice tools.
+            Explore The Signal Chain, chord charts and free practice tools.
           </div>
         </div>
         <div

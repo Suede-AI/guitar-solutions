@@ -23,6 +23,14 @@ const INDEXABLE = [
 ] as const;
 
 describe('meta keywords', () => {
+  it('identifies the publisher without advertising a repair business', () => {
+    for (const page of KEYWORD_PAGES) {
+      const terms = keywordsFor(page);
+      expect(terms).toContain('Suede');
+      expect(terms.join(',')).not.toMatch(/Suede AI|Suede Labs|FretPulse|guitar (?:repair|setup) service/i);
+    }
+  });
+
   it.each(INDEXABLE)('%s sets keywords from the central map', (path, page) => {
     const source = readFileSync(resolve(process.cwd(), path), 'utf8');
     expect(source).toContain(`keywords: keywordsFor('${page}')`);

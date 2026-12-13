@@ -11,7 +11,7 @@ import {
   referencePageSchema,
 } from '@/lib/guitar-services-pages';
 import { keywordsFor } from '@/lib/keywords';
-import { GUITAR_SERVICES_OG_IMAGE, GUITAR_SERVICES_TWITTER_IMAGES } from '@/lib/seo';
+import { GUITAR_SERVICES_CARD_CREDITS, GUITAR_SERVICES_OG_IMAGE, GUITAR_SERVICES_TWITTER_IMAGES } from '@/lib/seo';
 import {
   BOOK_CATALOG_URL,
   BOOK_ENTITY_ID,
@@ -44,6 +44,7 @@ export const metadata: Metadata = {
     images: [GUITAR_SERVICES_OG_IMAGE],
   },
   twitter: {
+    ...GUITAR_SERVICES_CARD_CREDITS,
     card: 'summary_large_image',
     title: BOOK_PAGE.title,
     description: BOOK_PAGE.description,

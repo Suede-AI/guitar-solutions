@@ -1,5 +1,5 @@
 import { ABOUT_PAGE, GUITAR_SERVICES_ORIGIN, WEBSITE_ID } from '@/lib/guitar-services-pages';
-import { JASON_PERSON_ID } from '@/lib/site-identity';
+import { JASON_PERSON_ID, PAGE_CREDITS } from '@/lib/site-identity';
 import { BOOK_LINEAGE } from '@/lib/guitar-catalog';
 import { BOOK_CATALOG_URL, BOOK_LISTING_URL } from '@/lib/signal-chain-book';
 
@@ -35,11 +35,11 @@ export const FAQ: FaqItem[] = [
   },
   {
     q: 'Who writes the guides?',
-    a: 'Jason Colapietro, founder of Suede AI, wrote The Signal Chain and the signal chain reference guides. The Guitar Services workshop is published by Suede AI. Each troubleshooting guide links to sources for the equipment or technique it covers.',
+    a: 'Jason Colapietro, founder of Suede, wrote The Signal Chain and the signal chain reference guides. The Guitar Services workshop is published by Suede. Each troubleshooting guide links to sources for the equipment or technique it covers.',
   },
   {
     q: 'How is this directory curated?',
-    a: 'By hand. The list of surfaces on the home page is maintained directly by Jason as new guitar work ships. There is no submission form, no ads, and no third-party listings.',
+    a: 'By hand. Jason updates the links on the home page as new guides, lessons and tools become available. There is no submission form, no ads, and no third-party listings.',
   },
   {
     q: 'Where did the engineering-grade signal chain guides go?',
@@ -50,8 +50,8 @@ export const FAQ: FaqItem[] = [
     a: 'guitar.solutions is where The Signal Chain and the engineering-grade reference started; both now live inside Strumly, and the book’s listing is at strumly.suedeai.ai/book. Here on guitar.services you can follow troubleshooting checks in the workshop and explore four reference pages covering the book, signal chain guides, chords and scales, and practice tools.',
   },
   {
-    q: 'Is guitar.services affiliated with Suede AI?',
-    a: 'Yes. guitar.services is Jason Colapietro’s personal guitar directory, and Suede AI is the company he founded that builds Strumly, Suede Guitar Tuner & Studio, and Suede Social.',
+    q: 'Is guitar.services affiliated with Suede?',
+    a: 'Yes. Suede publishes Guitar Services. Its founder, Jason Colapietro, wrote The Signal Chain. Suede also makes Strumly, Suede Guitar Tuner & Studio and Suede Social.',
   },
   {
     q: 'Do I need an account to read the guides?',
@@ -66,6 +66,7 @@ export const aboutSchema = {
       '@type': 'AboutPage',
       '@id': 'https://guitar.services/about#webpage',
       url: 'https://guitar.services/about',
+      ...PAGE_CREDITS,
       name: ABOUT_PAGE.title,
       description: ABOUT_PAGE.description,
       about: { '@id': JASON_PERSON_ID },

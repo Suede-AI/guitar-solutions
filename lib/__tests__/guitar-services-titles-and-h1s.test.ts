@@ -55,6 +55,11 @@ describe('guitar.services titles and h1s', () => {
     expect(page.title).not.toMatch(/—/);
   });
 
+  it.each(Object.keys(PAGE_MODULES))('%s keeps the publisher and author distinct on shared links', async (path) => {
+    const { metadata } = await PAGE_MODULES[path]();
+    expect(metadata.twitter).toMatchObject({ site: '@AISUEDE', creator: '@johnnysuede' });
+  });
+
   it('serves the home title from the shared page list, mirrored to social cards', async () => {
     const { metadata } = await PAGE_MODULES['/']();
     expect(metadata.title.absolute).toBe(HOME_PAGE.title);
