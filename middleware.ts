@@ -54,6 +54,9 @@ export function middleware(request: NextRequest) {
     if (request.nextUrl.pathname === '/llms.txt') {
       return NextResponse.rewrite(new URL('/guitar-services-llms.txt', request.url));
     }
+    if (request.nextUrl.pathname === '/agents.md' || request.nextUrl.pathname === '/AGENTS.md') {
+      return NextResponse.rewrite(new URL('/guitar-services-agents.md', request.url));
+    }
     if (request.nextUrl.pathname === '/llms-full.txt') {
       return NextResponse.rewrite(new URL('/guitar-services-llms-full.txt', request.url));
     }

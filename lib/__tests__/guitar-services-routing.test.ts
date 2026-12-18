@@ -5,6 +5,8 @@ import { readFileSync } from 'node:fs';
 
 import { GET as notFoundResponse } from '../../app/guitar-services-not-found/route';
 import { GET as robotsResponse } from '../../app/guitar-services-robots.txt/route';
+import { GET as llmsResponse } from '../../app/guitar-services-llms.txt/route';
+import { GET as agentsMdResponse } from '../../app/guitar-services-agents.md/route';
 import { INDEXNOW_KEY, middleware } from '../../middleware';
 
 describe('guitar.services unknown routes', () => {
@@ -37,6 +39,25 @@ describe('guitar.services SEO files', () => {
     expect(middleware(request).headers.get('x-middleware-rewrite')).toBe(
       'https://guitar.services/guitar-services-llms-full.txt',
     );
+  });
+
+  it('rewrites /agents.md and /AGENTS.md to the host-specific route', () => {
+    for (const path of ['/agents.md', '/AGENTS.md']) {
+      const request = new NextRequest(`https://guitar.services${path}`, {
+        headers: { host: 'guitar.services' },
+      });
+      expect(middleware(request).headers.get('x-middleware-rewrite')).toBe(
+        'https://guitar.services/guitar-services-agents.md',
+      );
+    }
+  });
+
+  it('serves the llms.txt body at agents.md as noindex Markdown', async () => {
+    const response = await agentsMdResponse();
+    expect(response.status).toBe(200);
+    expect(response.headers.get('content-type')).toBe('text/markdown; charset=utf-8');
+    expect(response.headers.get('x-robots-tag')).toBe('noindex');
+    expect(await response.text()).toBe(await (await llmsResponse()).text());
   });
 
   it('serves the IndexNow key file instead of the 404 rewrite', () => {
