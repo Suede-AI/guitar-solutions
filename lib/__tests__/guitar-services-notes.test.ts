@@ -193,7 +193,7 @@ describe('notes pages', () => {
       expect(href).not.toMatch(BLOCKED);
       expect(href).not.toMatch(/[?&]utm_/);
     }
-    expect(html).toContain('Built by Suede in West Palm Beach, Florida');
+    expect(html).toContain('Built by Suede (Suede AI) in West Palm Beach, Florida');
   });
 
   it('the index links every note', () => {
