@@ -47,7 +47,10 @@ it('uses current names and sends guitarists to active tools from both directorie
     expect(text).not.toMatch(/23 scored drills|\bFretPulse\b|GuitarHub by Suede AI/);
   }
   const home = renderToStaticMarkup(Home()).replace(/<script[^>]*>.*?<\/script>/gs, '');
-  expect(home).not.toMatch(/Suede Labs|Suede AI/);
+  // Rule 2 (owner naming rules, 2026-12-21): Suede AI appears only in the two
+  // exact forms, here the footer's "Built by Suede (Suede AI)" credit.
+  expect(home).toContain('Built by Suede (Suede AI) in West Palm Beach, Florida');
+  expect(home.replace(/Suede \((?:also known as )?Suede AI\)/g, '')).not.toMatch(/Suede Labs|Suede AI/);
   expect(home).toContain('Suede Agency');
   expect(home).toContain('Suede Agent Studio');
 });

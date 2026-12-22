@@ -36,7 +36,7 @@ export function SuedeNetworkFooter() {
   return (
     <section aria-labelledby="built-by-suede" className="mt-8 border-t border-current/10 pt-6">
       <p id="built-by-suede" className="mb-3 font-mono text-[11px] uppercase tracking-widest">
-        Built by Suede in West Palm Beach, Florida
+        Built by Suede (Suede AI) in West Palm Beach, Florida
       </p>
       <p className="mb-3 max-w-3xl">
         Published by{' '}

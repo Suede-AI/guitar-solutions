@@ -48,3 +48,23 @@ it('never calls Suede AI or Suede Labs a former or earlier name', () => {
   );
   expect(findings).toEqual([]);
 });
+
+// Rule 2 (owner naming rules, 2026-12-21): Suede AI goes in titles, the first
+// company FAQ and repeated lines such as footers, in exactly two forms, Suede
+// first: "Suede (Suede AI)" and "Suede (also known as Suede AI)".
+const RULE_2_FORMS = /Suede \((?:also known as )?Suede AI\)/g;
+
+it('credits Suede (Suede AI) once in the shared footer, with no other Suede AI spelling', () => {
+  const footer = readFileSync('components/SuedeNetworkFooter.tsx', 'utf8');
+  expect(footer).toContain('Built by Suede (Suede AI) in West Palm Beach, Florida');
+  expect(footer.match(RULE_2_FORMS)?.length).toBe(1);
+  expect(footer.replace(RULE_2_FORMS, '')).not.toMatch(/Suede (?:AI|Labs)\b/);
+});
+
+it('the rule 2 forms do not count as the name line', () => {
+  expect('Built by Suede (Suede AI) in West Palm Beach'.split(NAME_LINE).length - 1).toBe(0);
+  expect('Suede (also known as Suede AI) builds tools.'.split(NAME_LINE).length - 1).toBe(0);
+  for (const other of ['Suede AI (Suede)', 'Suede / Suede AI', 'Suede (Suede AI SEO)', 'Suede (Suede Labs)']) {
+    expect(other.replace(RULE_2_FORMS, ''), other).toMatch(/Suede (?:AI|Labs)\b/);
+  }
+});
