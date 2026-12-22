@@ -93,7 +93,7 @@ category: "Signal Chain"           # in use: Signal Chain, Electronics, Gain & D
 published: "YYYY-MM-DD"
 description: "One sentence, ~150 chars."
 authors:
-  - "Suede Labs"
+  - "Suede"
 ---
 ```
 

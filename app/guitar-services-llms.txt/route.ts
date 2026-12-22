@@ -48,6 +48,7 @@ export async function GET() {
 - Despite the domain name, guitar.services does not sell guitar repair, setup, or lutherie services. It provides troubleshooting worksheets, books, references, and software.
 - Author and builder: Jason Colapietro (https://suedeai.ai/founder), a self-taught guitarist who wrote the books, built the references, and shipped the tools.
 - Company: Suede (https://suedeai.ai).
+- Suede is also known as Suede AI and Suede Labs.
 - Publication history: ${BOOK_LINEAGE}
 - Broader bibliography: ${AUTHOR_BOOKS_CONTEXT} Current book catalog: ${AUTHOR_BOOKS_URL}
 - Jason Colapietro’s public GitHub profile: https://github.com/JasonColapietro
