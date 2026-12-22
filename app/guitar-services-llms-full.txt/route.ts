@@ -223,6 +223,7 @@ This file includes workshop steps, source links, book and guide summaries, chord
 
 - Author and builder: Jason Colapietro (https://suedeai.ai/founder)
 - Company: Suede (https://suedeai.ai)
+- Suede is also known as Suede AI and Suede Labs.
 - Book listing: ${BOOK_LISTING_URL}
 - Publication history: ${BOOK_LINEAGE}
 - Broader bibliography: ${AUTHOR_BOOKS_CONTEXT} Current book catalog: ${AUTHOR_BOOKS_URL}

@@ -65,7 +65,7 @@ const BUILDING: NoteBlock[] = [
   },
   {
     type: 'p',
-    text: 'Older reports call the company Suede Labs. To connect those references to the current publisher, we list the earlier names as aliases on the same Organization entry. The company name shown on a new guide stays consistent with the name on the home page.',
+    text: 'Reports sometimes use the company’s other names. Those names are listed as aliases on the same Organization entry, so every report connects to the same publisher. The company name shown on a new guide stays consistent with the name on the home page.',
   },
   { type: 'h2', text: 'Why this is built from West Palm Beach' },
   {
@@ -161,7 +161,7 @@ const HUMIDITY: NoteBlock[] = [
   },
   {
     type: 'p',
-    text: `The training behind that work is public. Jason Colapietro has completed courses including Semrush Academy’s Local SEO Essentials and HubSpot’s AEO Fundamentals certification. The [credential gallery](${EVIDENCE}#training-credentials) shows each one. His iOS apps appear under [his Apple developer account](${APPLE_DEV}). TechBullion covered [the iOS launch](https://techbullion.com/jason-colapietros-suede-labs-ai-launches-ios-apps/) under the company’s earlier name, Suede Labs. On October 31, 2026, Suede SEO ranked #1 among Palm Beach County-based companies in [The Manifest’s Florida AI Deployment directory](${MANIFEST}) and in the top 25 statewide. Suede ranked among [Clutch](${CLUTCH})’s [Top 30 AI Consultants in Florida](${CLUTCH_FL}) and [Top 50 AI Consultants nationwide](${CLUTCH_US}) (November 2026).`,
+    text: `The training behind that work is public. Jason Colapietro has completed courses including Semrush Academy’s Local SEO Essentials and HubSpot’s AEO Fundamentals certification. The [credential gallery](${EVIDENCE}#training-credentials) shows each one. His iOS apps appear under [his Apple developer account](${APPLE_DEV}). TechBullion covered [the iOS launch](https://techbullion.com/jason-colapietros-suede-labs-ai-launches-ios-apps/). On October 31, 2026, Suede SEO ranked #1 among Palm Beach County-based companies in [The Manifest’s Florida AI Deployment directory](${MANIFEST}) and in the top 25 statewide. Suede ranked among [Clutch](${CLUTCH})’s [Top 30 AI Consultants in Florida](${CLUTCH_FL}) and [Top 50 AI Consultants nationwide](${CLUTCH_US}) (November 2026).`,
   },
   { type: 'h2', text: 'Next step' },
   {
@@ -329,7 +329,7 @@ const COASTAL: NoteBlock[] = [
   },
   {
     type: 'p',
-    text: `You can find software contributions by Jason Colapietro to Jest and the Polkadot SDK in [one GitHub search](${GH_PRS}). He publishes iOS apps under [his own Apple developer account](${APPLE_DEV}). TechBullion covered [that launch](https://techbullion.com/jason-colapietros-suede-labs-ai-launches-ios-apps/) when the company still went by Suede Labs. On October 31, 2026, Suede SEO ranked #1 among Palm Beach County-based companies listed in [The Manifest’s Florida AI Deployment directory](${MANIFEST}) and in the top 25 statewide, as [Suede’s recognition page](${RECOGNITION}) shows. Suede ranked among [Clutch](${CLUTCH})’s [Top 30 AI Consultants in Florida](${CLUTCH_FL}) and [Top 50 AI Consultants nationwide](${CLUTCH_US}) (November 2026).`,
+    text: `You can find software contributions by Jason Colapietro to Jest and the Polkadot SDK in [one GitHub search](${GH_PRS}). He publishes iOS apps under [his own Apple developer account](${APPLE_DEV}). TechBullion covered [that launch](https://techbullion.com/jason-colapietros-suede-labs-ai-launches-ios-apps/). On October 31, 2026, Suede SEO ranked #1 among Palm Beach County-based companies listed in [The Manifest’s Florida AI Deployment directory](${MANIFEST}) and in the top 25 statewide, as [Suede’s recognition page](${RECOGNITION}) shows. Suede ranked among [Clutch](${CLUTCH})’s [Top 30 AI Consultants in Florida](${CLUTCH_FL}) and [Top 50 AI Consultants nationwide](${CLUTCH_US}) (November 2026).`,
   },
   { type: 'h2', text: 'Next step' },
   {

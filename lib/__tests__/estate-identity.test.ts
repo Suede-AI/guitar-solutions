@@ -165,7 +165,7 @@ describe('claim 2 — canonical Suede company and its legal parent', () => {
       for (const name of orgNames(nodes)) expect([SUEDE_ORG_NAME, 'JC Investment Group LLC']).toContain(name);
       for (const company of nodes.filter(node => node['@id'] === SUEDE_ORG_ID && node.name === SUEDE_ORG_NAME)) {
         expect(company).toMatchObject({
-        alternateName: ['Suede AI', 'Suede Labs AI', 'Suede Labs'],
+        alternateName: ['Suede AI', 'Suede Labs'],
         parentOrganization: { name: 'JC Investment Group LLC' },
         address: { streetAddress: '138 Victorian Lane', addressLocality: 'Jupiter', postalCode: '33458' },
         hasMerchantReturnPolicy: { merchantReturnDays: 90, refundType: 'https://schema.org/FullRefund' },
@@ -188,7 +188,7 @@ describe('claim 2 — canonical Suede company and its legal parent', () => {
     expect(orgNames(nodes)).toEqual([SUEDE_ORG_NAME, 'JC Investment Group LLC']);
     expect(nodes.find((node) => node['@id'] === SUEDE_ORG_ID)).toMatchObject({
       name: 'Suede',
-      alternateName: ['Suede AI', 'Suede Labs AI', 'Suede Labs'],
+      alternateName: ['Suede AI', 'Suede Labs'],
     });
     const company = nodes.find((node) => node['@id'] === 'https://suedeai.ai/#organization' && node.name === SUEDE_ORG_NAME);
     expect(company).toMatchObject({

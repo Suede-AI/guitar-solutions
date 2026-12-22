@@ -27,7 +27,7 @@ export const GUITAR_SERVICES_HOST = 'guitar.services';
 // second, differently-named anonymous org.
 export const SUEDE_ORG_ID = 'https://suedeai.ai/#organization';
 export const SUEDE_ORG_NAME = 'Suede';
-export const SUEDE_ORG_ALIASES = ['Suede AI', 'Suede Labs AI', 'Suede Labs'] as const;
+export const SUEDE_ORG_ALIASES = ['Suede AI', 'Suede Labs'] as const;
 export const JASON_PERSON_ID = 'https://suedeai.ai/founder#person';
 
 export const PAGE_CREDITS = {

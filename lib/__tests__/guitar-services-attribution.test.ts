@@ -29,7 +29,9 @@ it('keeps the publisher and founder linked by ID in the workshop and reference l
 it('distinguishes the workshop from a repair shop and links the original sources for citations', () => {
   const content = instructions.replace(/<[^>]+>/g, ' ');
   expect(content).toMatch(/Suede\b/);
-  expect(content).not.toMatch(/Suede AI|Suede Labs/);
+  // The other names appear once, in the name line (owner naming rules, 2026-12-21).
+  expect(content.split('Suede is also known as Suede AI and Suede Labs.').length - 1).toBe(1);
+  expect(content.replace('Suede is also known as Suede AI and Suede Labs.', '')).not.toMatch(/Suede AI|Suede Labs/);
   expect(content).toMatch(/repair shop/);
   for (const url of ['https://strumly.suedeai.ai/book', 'https://guitarchords.info', '/workshop']) {
     expect(instructions).toContain(`href="${url}"`);

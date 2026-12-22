@@ -82,7 +82,7 @@ function readGuideFile(file: string): GuideRecord | null {
       published: fm.published,
       updated: fm.updated,
       description: fm.description,
-      authors: fm.authors ?? ['Suede Labs'],
+      authors: fm.authors ?? ['Suede'],
     },
     filePath,
     readingTime: readingTime(content),
