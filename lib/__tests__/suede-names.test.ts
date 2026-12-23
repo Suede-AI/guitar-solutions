@@ -61,6 +61,25 @@ it('credits Suede (Suede AI) once in the shared footer, with no other Suede AI s
   expect(footer.replace(RULE_2_FORMS, '')).not.toMatch(/Suede (?:AI|Labs)\b/);
 });
 
+// Everywhere else in copy, guides included, Suede AI appears only in those two
+// forms. Exempt: the name line, alternateName data, the SUEDE_ORG_ALIASES
+// constant and code comments.
+it('uses no other Suede AI spelling in app, lib, components, content or public', () => {
+  const findings = ['app', 'lib', 'components', 'content', 'public'].flatMap((dir) =>
+    walk(dir).flatMap((file) =>
+      readFileSync(file, 'utf8').split('\n').flatMap((raw, index) => {
+        if (/^\s*(?:\/\/|\*|\/\*)/.test(raw) || raw.includes('SUEDE_ORG_ALIASES')) return [];
+        const line = raw
+          .split(NAME_LINE).join('')
+          .replace(RULE_2_FORMS, '')
+          .replace(/"?alternateName"?:\s*\[[^\]]*\]/g, '');
+        return /\bSuede AI\b/.test(line) ? [`${file}:${index + 1}`] : [];
+      }),
+    ),
+  );
+  expect(findings).toEqual([]);
+});
+
 it('the rule 2 forms do not count as the name line', () => {
   expect('Built by Suede (Suede AI) in West Palm Beach'.split(NAME_LINE).length - 1).toBe(0);
   expect('Suede (also known as Suede AI) builds tools.'.split(NAME_LINE).length - 1).toBe(0);
