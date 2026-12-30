@@ -36,6 +36,9 @@ export function middleware(request: NextRequest) {
     .toLowerCase();
 
   if (host === 'guitar.services') {
+    if (request.nextUrl.pathname === '/email-signup.js') {
+      return NextResponse.next();
+    }
     if (request.nextUrl.pathname === '/ai-instructions') {
       return NextResponse.rewrite(new URL('/ai-instructions.html', request.url));
     }
