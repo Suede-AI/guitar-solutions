@@ -117,3 +117,19 @@ describe('share card catalog wording', () => {
     expect(image.xmp?.toString() ?? '').toContain(digest);
   });
 });
+
+
+describe('GuitarHub access in the portfolio', () => {
+  it('states the same offer on the catalog and practice-tools guide', async () => {
+    const { PRODUCTS } = await import('../practice-tools');
+    const card = SURFACES.find(s => s.name === 'GuitarHub');
+    const tool = PRODUCTS.find(s => s.name === 'GuitarHub');
+    for (const copy of [card?.desc, tool?.description, tool?.does]) {
+      expect(copy).toMatch(/tuner, metronome and capo calculator/);
+      expect(copy).toMatch(/verified|verify your email/i);
+      expect(copy).toContain('Complete Lifetime');
+      expect(copy).not.toMatch(/free practice plan|free practice routines|drills are free|seven browser tools/i);
+    }
+    expect(SURFACES.find(s => s.name === 'Guitar Chords')?.url).toBe('https://guitarchords.info');
+  });
+});
