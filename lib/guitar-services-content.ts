@@ -45,7 +45,7 @@ export const SURFACES: Surface[] = [
     name: 'GuitarHub',
     kind: 'Lessons',
     url: 'https://guitarhub.org',
-    desc: 'Build a free practice plan, record your first session and compare it with day 30. GuitarHub also offers a paid course with 105 lessons.',
+    desc: 'Verified email gives access to the guitar tuner, metronome and capo calculator. Complete Lifetime unlocks the full structured guitar course, practice plans and advanced drills.',
   },
   {
     name: 'Strumly',

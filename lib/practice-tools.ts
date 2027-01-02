@@ -40,9 +40,9 @@ export const PRODUCTS: readonly PracticeTool[] = [
     url: 'https://guitarhub.org',
     title: 'Guitar Lessons & Practice Tools',
     description:
-      'Explore guitar lessons with lifetime access, plus free practice routines and advanced drills. GuitarHub by Suede keeps web progress in your browser.',
+      'Unlock guitar lessons, practice plans and advanced drills with Complete Lifetime. Verified email gives access to the tuner, metronome and capo calculator.',
     does:
-      'Record a take on day 1 and repeat it on day 30 to compare your progress. The plan, seven browser tools and Advanced Lab drills are free. The 105-lesson course requires paid access.',
+      'Verify your email for the tuner, metronome and capo calculator. Complete Lifetime unlocks the guided course, 30-day plan, practice tools beyond those three and Advanced Lab drills.',
   },
   {
     name: 'guitar.solutions',
